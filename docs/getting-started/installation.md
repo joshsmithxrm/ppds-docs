@@ -8,6 +8,15 @@ description: Install the PPDS CLI and libraries
 
 Install the published Power Platform Developer Suite (PPDS) CLI and libraries. The [October maintenance release](../reference/releases/maintenance-2026-10.md) includes CLI 1.4.2, MCP 1.2.2, and Extension 1.6.2.
 
+:::warning[Data-correctness notice]
+
+SQL run through PPDS 1.x can return rows the statement did not ask for, and an
+UPDATE or DELETE can change rows the WHERE clause did not select. Do not run SQL
+INSERT, UPDATE, DELETE or MERGE with these versions. Read the
+[data-correctness notice](../reference/releases/data-correctness-1x.md).
+
+:::
+
 ## Prerequisites
 
 - [.NET 8.0 SDK](https://dotnet.microsoft.com/download/dotnet/8.0) or later
