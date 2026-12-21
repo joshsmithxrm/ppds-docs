@@ -8,7 +8,7 @@ Documentation site for [Power Platform Developer Suite](https://github.com/joshs
 
 ### Prerequisites
 
-- Node.js 20+
+- Node.js 26 (see [`.nvmrc`](.nvmrc))
 - npm
 
 ### Setup

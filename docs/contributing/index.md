@@ -20,7 +20,7 @@ Thank you for your interest in contributing to Power Platform Developer Suite!
 ### Prerequisites
 
 - .NET 8.0 SDK
-- Node.js 20+ (for docs)
+- Node.js 26 (see `.nvmrc` in the docs repository)
 - A Power Platform environment for testing
 
 ### Clone the Repository
