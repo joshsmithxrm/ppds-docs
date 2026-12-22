@@ -6,7 +6,9 @@ description: Install the PPDS CLI and libraries
 
 # Installation
 
-Install the published Power Platform Developer Suite (PPDS) CLI and libraries. The [October maintenance release](../reference/releases/maintenance-2026-10.md) includes CLI 1.4.2, MCP 1.2.2, and Extension 1.6.2.
+Install the published Power Platform Developer Suite (PPDS) CLI and libraries.
+
+The current releases are CLI 1.4.3, MCP 1.2.2, and Extension 1.6.3. CLI 1.4.3 and Extension 1.6.3 fix the Solutions panel and the deployment settings sync; see the [CLI changelog](https://github.com/joshsmithxrm/power-platform-developer-suite/blob/Cli-v1.4.3/src/PPDS.Cli/CHANGELOG.md) and the [extension changelog](https://github.com/joshsmithxrm/power-platform-developer-suite/blob/Extension-v1.6.3/src/PPDS.Extension/CHANGELOG.md). The other packages are those of the [October maintenance release](../reference/releases/maintenance-2026-10.md).
 
 :::warning[Data-correctness notice]
 
@@ -110,7 +112,7 @@ while the other libraries target .NET 8, 9, and 10.
 plugin projects targeting .NET Framework 4.6.2 through 4.8. This library target
 is distinct from the asset groups accepted when deploying a NuGet plugin
 package. See [plugin package guidance](../guides/plugin-packages.md) for the
-CLI 1.4.2's `net48` acceptance and loose-assembly requirements.
+CLI's `net48` acceptance and loose-assembly requirements.
 
 ## Next Steps
 
