@@ -214,6 +214,8 @@ prevents surprising behavior in CI.
 
 ## Library authentication (C#)
 
+This section is for version 1.x. From 2.0, `PPDS.Auth` is no longer published: see [Sign in from C# with PPDS 2.0](#sign-in-from-c).
+
 The `PPDS.Auth` library exposes credential providers directly. Each provider is disposable
 and produces an authenticated `ServiceClient` via `CreateServiceClientAsync`.
 Choose the provider that matches your auth method.
@@ -282,6 +284,76 @@ services.AddAuthServices();
 This registers `ProfileStore`, `EnvironmentConfigStore`, and
 `ISecureCredentialStore` as singletons. For most library consumers, instantiating
 a provider directly (as shown above) is simpler.
+
+## Sign in from C# with PPDS 2.0 {#sign-in-from-c}
+
+PPDS 2.0 is unreleased. For version 1.x, see [Library authentication](#library-authentication-c).
+
+[`PPDS.Dataverse`](../reference/libraries/index.md#ppdsdataverse) signs in by itself. Set the
+sign-in on each `DataverseConnection` of the connection pool. It does not use the
+profiles of the CLI.
+
+```csharp
+using Microsoft.Extensions.DependencyInjection;
+using PPDS.Dataverse.DependencyInjection;
+using PPDS.Dataverse.Pooling;
+
+var services = new ServiceCollection();
+services.AddDataverseConnectionPool(options =>
+{
+    options.Connections.Add(new DataverseConnection("Primary")
+    {
+        Url = "https://yourorg.crm.dynamics.com",
+        TenantId = "<tenant-id>",
+        ClientId = "<app-id>",
+        ClientSecret = Environment.GetEnvironmentVariable("DATAVERSE_SECRET")
+    });
+});
+```
+
+A client secret is the default. For another way to sign in, set `AuthType`:
+
+| `AuthType` | Also set |
+|---|---|
+| `ClientSecret` | `ClientId` and `ClientSecret`, or `ClientSecretKeyVaultUri` for a secret in Azure Key Vault |
+| `Certificate` | `ClientId` and `CertificateThumbprint` of a certificate in the Windows certificate store |
+| `OAuth` | `ClientId` and `RedirectUri`; the user signs in |
+
+For a managed identity, a federated identity, a certificate file or a device
+code, get the token yourself. Create the `ServiceClient` with it and build the
+pool from a `ServiceClientSource`, in place of `AddDataverseConnectionPool`. This
+example uses a managed identity and the `Azure.Identity` package:
+
+```csharp
+using Azure.Core;
+using Azure.Identity;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
+using Microsoft.PowerPlatform.Dataverse.Client;
+using PPDS.Dataverse.DependencyInjection;
+using PPDS.Dataverse.Pooling;
+using PPDS.Dataverse.Resilience;
+
+var url = "https://yourorg.crm.dynamics.com";
+var credential = new ManagedIdentityCredential(ManagedIdentityId.SystemAssigned);
+var client = new ServiceClient(new Uri(url), async _ =>
+{
+    var request = new TokenRequestContext([$"{url}/.default"]);
+    return (await credential.GetTokenAsync(request)).Token;
+});
+
+var services = new ServiceCollection();
+services.AddLogging();
+services.RegisterDataverseServices();
+services.AddSingleton<IDataverseConnectionPool>(provider => new DataverseConnectionPool(
+    [new ServiceClientSource(client, "Primary")],
+    provider.GetRequiredService<IThrottleTracker>(),
+    new ConnectionPoolOptions(),
+    provider.GetRequiredService<ILogger<DataverseConnectionPool>>()));
+```
+
+The `PPDS.Auth` package, which had a provider for each of these, gets
+[no 2.0 version](../reference/libraries/index.md#packages).
 
 ## Verify connection
 

@@ -18,6 +18,8 @@ The Power Platform Developer Suite (PPDS) ships a set of focused .NET libraries 
 | [`PPDS.Plugins`](https://www.nuget.org/packages/PPDS.Plugins) | `3.0.1` | `net462` | Declarative attributes for plugin steps, images, and Custom APIs |
 | [`PPDS.Query`](https://www.nuget.org/packages/PPDS.Query) | `1.0.2` | `net8.0;net9.0;net10.0` | SQL engine, FetchXML translation, and ADO.NET provider |
 
+This page describes version 1.x. From 2.0, `PPDS.Auth` and `PPDS.Query` are no longer published, and fewer types are public: see [Upgrade to PPDS 2.0](../../guides/upgrade-to-2.0.md#net-libraries).
+
 Versions above were verified from public packages on October 30, 2026.
 See the [maintenance release notes](../releases/maintenance-2026-10.md) for
 the changes and validation scope.

@@ -16,6 +16,7 @@ const sidebars: SidebarsConfig = {
         'guides/consumption-patterns',
         'guides/metadata-editing',
         'guides/plugin-packages',
+        'guides/upgrade-to-2.0',
       ],
     },
     {
