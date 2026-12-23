@@ -6,7 +6,7 @@ description: Command-line interface reference for PPDS
 
 # CLI Overview
 
-`ppds` is the Power Platform Developer Suite command-line tool. It packages Dataverse data operations, metadata authoring, plugin registration, solution lifecycle, query execution, and ALM utilities behind one cohesive CLI. Running `ppds` with no arguments launches the interactive TUI for profile selection and SQL querying; every operation is also available as a non-interactive subcommand for scripting. See [Installation](/docs/getting-started/installation) to get the tool on your PATH.
+`ppds` is the Power Platform Developer Suite command-line tool. It packages Dataverse data operations, metadata authoring, plugin registration, solution lifecycle, query execution, and ALM utilities behind one cohesive CLI. Run `ppds --help` to list commands or `ppds auth --help` to explore authentication options. Earlier builds opened a terminal UI (TUI) when you ran `ppds` alone. PPDS 2.0 retires the TUI and the `interactive` command. See [Installation](/docs/getting-started/installation) to get the tool on your PATH.
 
 ## Global Syntax
 
@@ -24,38 +24,42 @@ ppds <command> [subcommand] [options]
 | `--debug` | Show trace-level diagnostic output |
 | `--correlation-id` | Correlation ID for distributed tracing |
 
-`--quiet`, `--verbose`, and `--debug` are mutually exclusive. Data-producing commands that connect to Dataverse also accept `--profile` / `-p` to pick an auth profile and `--environment` / `-env` (or `-e` on a few groups) to override the profile's bound environment.
+`--quiet`, `--verbose`, and `--debug` are mutually exclusive. Data-producing commands that connect to Dataverse also accept `--profile` / `-p` to pick an auth profile and `--environment` / `-e` to override the profile's bound environment.
 
 ## Command Groups
 
 | Group | Purpose |
 |-------|---------|
+| `api` | Send raw requests to the Dataverse Web API |
 | `auth` | Manage authentication profiles |
 | `env` | Manage environment selection (alias: `org`) |
 | `data` | Export, import, copy, analyze, load, update, delete, truncate records |
-| `query` | Execute FetchXML and SQL queries against Dataverse |
-| `metadata` | Browse and author entities, columns, relationships, keys, option sets |
+| `query` | Run FetchXML and read-only SQL queries |
+| `metadata` | Browse and author tables, columns, relationships, keys and choices |
+| `schema` | Compare schemas across environments and data packages |
 | `solutions` | List, get, export, import, publish solutions |
-| `importjobs` | Monitor solution import jobs |
-| `environmentvariables` | Manage environment variables |
+| `import-jobs` | Monitor solution import jobs |
+| `environment-variables` | Manage environment variables |
 | `plugins` | Plugin registration management |
-| `plugintraces` | Query and manage plugin trace logs |
+| `plugin-traces` | Query and manage plugin trace logs |
 | `custom-apis` | Manage Custom APIs and parameters |
 | `service-endpoints` | Service endpoint and webhook management |
 | `data-providers` | Virtual entity data provider management |
 | `data-sources` | Virtual entity data source management |
+| `model-driven-app` | Manage the navigation and components of model-driven apps |
+| `views` | Inspect and edit views |
+| `forms` | Inspect and edit forms |
 | `webresources` | Manage web resources |
-| `publish` | Publish customizations (webresources, entities, or all) |
-| `flows` | List and inspect Power Automate cloud flows |
-| `connections` | List Power Platform connections (Power Apps Admin API) |
-| `connectionreferences` | Manage connection references with orphan detection |
+| `publish` | Publish customizations (web resources, entities, or all) |
+| `flows` | Manage Power Automate cloud flows |
+| `connections` | Manage Power Platform connections (Power Apps Admin API) |
+| `connection-references` | Manage connection references with orphan detection |
 | `deployment-settings` | Generate, sync, and validate deployment settings files |
 | `users` | Manage system users |
 | `roles` | Manage security roles |
-| `interactive` | Launch the TUI explicitly (also the default when no args given) |
+| `logs` | Show recent PPDS log entries or bundle diagnostics for a bug report |
 | `docs` | Open the documentation site in a browser |
 | `version` | Print version information |
-| `serve` | Run PPDS as a background daemon (JSON-RPC) |
 
 ## Core Groups with Examples
 
@@ -108,19 +112,21 @@ ppds data load --file ./accounts.csv --entity account \
 
 ### `query`
 
-Subcommands: `fetch`, `sql`, `explain`, `history`.
+Subcommands: `fetch`, `sql`, `history`.
 
 ```bash
-# SQL over Dataverse (transpiled to FetchXML under the hood)
+# Read-only SQL, which Dataverse runs itself
 ppds query sql "SELECT name, revenue FROM account WHERE statecode = 0" --top 100
 
-# Execute a saved FetchXML file and emit CSV for pipelines
-ppds query fetch --file ./queries/active-accounts.xml -f csv > accounts.csv
+# Execute a saved FetchXML file and save the rows as CSV
+ppds query fetch --file ./queries/active-accounts.xml -f csv --output accounts.csv
 ```
+
+`--output` writes UTF-8 in every shell and does not replace a file that exists. With `>`, PowerShell can damage characters such as `ö` and `€`.
 
 ### `metadata`
 
-Top-level subcommands: `entities`, `entity`, `attributes`, `relationships`, `keys`, `optionsets`, `optionset`, `publish`. Authoring lives under nested groups `table`, `column`, `relationship`, `choice`, `key` (beta.14).
+To browse: `entities`, `entity`, `attributes`, `relationships`, `keys`, `optionsets`, `optionset`. To create, update or delete: the subcommands of `entity`, `attribute`, `relationship`, `optionset` and `key`. `publish` publishes tables.
 
 ```bash
 # List custom entities matching a fragment
@@ -141,6 +147,9 @@ ppds solutions list --filter contoso
 # Export as managed and import elsewhere
 ppds solutions export ContosoCore --managed --output ./dist/ContosoCore_managed.zip
 ppds solutions import ./dist/ContosoCore_managed.zip --overwrite
+
+# A Production environment also needs its address
+ppds solutions import ./dist/ContosoCore_managed.zip --confirm-env https://contoso.crm.dynamics.com
 ```
 
 ### `plugins`
@@ -149,10 +158,10 @@ Subcommands: `extract`, `deploy`, `register`, `diff`, `list`, `get`, `clean`, `d
 
 ```bash
 # Extract [PluginStep]/[PluginImage] attributes from an assembly to JSON
-ppds plugins extract --assembly ./bin/Release/Contoso.Plugins.dll
+ppds plugins extract --input ./bin/Release/Contoso.Plugins.dll
 
 # Preview deployment drift without writing
-ppds plugins deploy --config ./plugin-registration.json --solution ContosoCore --dry-run
+ppds plugins deploy --config ./registrations.json --solution ContosoCore --dry-run
 ```
 
 ### `custom-apis`
@@ -164,29 +173,17 @@ Subcommands: `list`, `get`, `register`, `update`, `unregister`, `add-parameter`,
 ppds custom-apis list --solution ContosoCore
 
 # Register a new Custom API
-ppds custom-apis register --unique-name contoso_DoThing --display-name "Do Thing"
+ppds custom-apis register contoso_DoThing --display-name "Do Thing" \
+  --assembly Contoso.Plugins --plugin Contoso.Plugins.DoThing
 ```
 
-## New in beta.14
+## What changed since 1.x
 
-The last two betas added several groups and a cross-cutting improvement:
-
-- **Metadata authoring** — `ppds metadata table`, `column`, `relationship`, `choice`, `key` subgroups for create/update/delete operations (beta.13 was read-only browse).
-- **`custom-apis`** — register and manage Custom APIs and their request/response parameters.
-- **`data-providers` and `data-sources`** — manage virtual entity plumbing.
-- **`webresources`** — list, get, and retrieve URLs for web resources.
-- **`publish`** — a top-level command that publishes either all customizations (`--all`), specific web resources (`--type webresource <name>`), or specific entities (`--type entity account contact`).
-- **Automatic update check** — the CLI caches a background check and surfaces available updates at startup (guarded by `--quiet`).
-
-See [CHANGELOG.md](https://github.com/joshsmithxrm/power-platform-developer-suite/blob/main/src/PPDS.Cli/CHANGELOG.md) for the full history.
-
-## Pagination and List Results
-
-Dataverse list services back CLI commands with a typed `ListResult<T>` containing `Items`, `TotalCount`, `WasTruncated`, and `FiltersApplied`. When a command writes JSON (`-f Json`), these fields appear in the payload so callers can detect truncation, report totals, and display which filters the service applied server-side. In text mode, totals and active filters print to stderr so stdout stays clean for piping.
+The [upgrade guide](../../guides/upgrade-to-2.0.md) lists the commands and options that 2.0 removes or renames. The [changelog](https://github.com/joshsmithxrm/power-platform-developer-suite/blob/main/CHANGELOG.md) has every change.
 
 ## Authentication via Environment Variables (CI/CD)
 
-For CI and headless scenarios, `ppds` can run fully stateless — no profile on disk — when four environment variables are set together:
+Starting with CLI 2.0.0, connecting commands with all four required variables and no `--profile` use the supplied credentials and URL, even with a saved active profile. No profile file is required.
 
 | Variable | Purpose |
 |----------|---------|
@@ -194,9 +191,10 @@ For CI and headless scenarios, `ppds` can run fully stateless — no profile on 
 | `PPDS_CLIENT_SECRET` | Client secret |
 | `PPDS_TENANT_ID` | Entra tenant ID |
 | `PPDS_ENVIRONMENT_URL` | Full Dataverse URL (must include `https://`) |
+| `PPDS_NO_INTERACTIVE_SIGN_IN` | Set to `1` to block interactive sign-in. Unset, empty, `0`, or `false` allows it. |
 | `PPDS_CLOUD` | Optional cloud: `Public` (default), `UsGov`, `UsGovHigh`, `UsGovDod`, `China` |
 
-All four of the first variables must be set. Setting one to three of four is a hard error. See the [authentication guide](/docs/guides/authentication) for the full precedence order between env-var auth, `--profile`, and the default active profile.
+Setting only one to three required variables is an error. With all four set, the CLI refuses a `--profile` whose client-secret identity or effective target conflicts with the variables. If given, `--environment` must be the full URL matching `PPDS_ENVIRONMENT_URL`. See the [authentication guide](/docs/guides/authentication).
 
 ## Next Steps
 

@@ -6,5 +6,5 @@
 | --- | --- |
 | `create` | Create a new Dataverse relationship |
 | `delete` | Delete a Dataverse relationship |
-| `update` | Update an existing Dataverse relationship |
+| `update` | Update an existing one-to-many relationship. Only the cascade settings given change; the others keep their current values. The relationship is read and then written back whole: a change someone else makes in between is overwritten (last writer wins). |
 

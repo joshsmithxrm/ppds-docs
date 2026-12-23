@@ -22,7 +22,7 @@ ppds metadata entity [options]
 | --- | --- | --- | --- | --- |
 | `--correlation-id` |  | `string` |  | Correlation ID for distributed tracing |
 | `--debug` |  | `bool` |  | Show trace-level diagnostic output |
-| `--environment` | `-env` | `string` |  | Override the environment URL. Takes precedence over profile's bound environment. |
+| `--environment` | `-e` | `string` |  | Override the environment URL. Takes precedence over profile's bound environment. |
 | `--include` |  | `String[]` |  | Include specific metadata sections: attributes, relationships, keys, privileges (comma-separated or multiple flags) |
 | `--output-format` | `-f` | `OutputFormat` |  | Output format |
 | `--profile` | `-p` | `string` |  | Authentication profile name |

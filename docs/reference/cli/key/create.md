@@ -15,12 +15,13 @@ ppds key create [options]
 | Long | Short | Type | Default | Description |
 | --- | --- | --- | --- | --- |
 | `--attributes` |  | `string` |  | Comma-separated list of attribute logical names: "attr1,attr2" |
+| `--confirm-env` |  | `string` |  | Confirm writing to this environment, by its full URL. Not needed for a sandbox, developer or trial environment, unless it is saved as Production |
 | `--correlation-id` |  | `string` |  | Correlation ID for distributed tracing |
 | `--debug` |  | `bool` |  | Show trace-level diagnostic output |
 | `--display-name` |  | `string` |  | Display name of the alternate key |
-| `--dry-run` |  | `bool` |  | Validate only, do not persist changes |
-| `--entity` | `-e` | `string` |  | Logical name of the entity to add the key to |
-| `--environment` | `-env` | `string` |  | Override the environment URL. Takes precedence over profile's bound environment. |
+| `--dry-run` |  | `bool` |  | Validate inputs and solution publisher information only. Target existence, dependencies and server feasibility are not checked. No changes persisted. |
+| `--entity` |  | `string` |  | Logical name of the entity to add the key to |
+| `--environment` | `-e` | `string` |  | Override the environment URL. Takes precedence over profile's bound environment. |
 | `--name` |  | `string` |  | Schema name for the alternate key |
 | `--output-format` | `-f` | `OutputFormat` |  | Output format |
 | `--profile` | `-p` | `string` |  | Authentication profile name |

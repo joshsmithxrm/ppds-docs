@@ -43,7 +43,7 @@ from docs repair commit `fc5c0e80edf2e8eec79cc36fc64167c8eaaed76e`. That commit 
 tests, and the docs specification, with no product runtime source change.
 The earlier run omitted CLI pages because its reflector used an incompatible
 runtime; the repair selects the compatible runtime and rejects incomplete
-generation. [Generation provenance](https://github.com/joshsmithxrm/ppds-docs/blob/main/validation/candidate-provenance.json)
+generation. [Generation provenance](https://github.com/joshsmithxrm/ppds-docs/blob/809b490f8bc62489b3d0dcf3dec09a6846655e2b/validation/candidate-provenance.json)
 records this source-build evidence separately from the skills' public-package
 capture. Published product tags were not moved.
 
@@ -188,4 +188,4 @@ were cleaned up. It is separate from the new public-artifact offline checks.
 A live Timeline round-trip remains untested. The API rollover was a no-op
 because tracked Unshipped entries were empty; the surface summary has only
 the existing Auth baseline and is not a complete cross-library API proof.
-See the [release runbook](https://github.com/joshsmithxrm/power-platform-developer-suite/blob/main/docs/RELEASE.md).
+See the [release runbook](https://github.com/joshsmithxrm/power-platform-developer-suite/blob/main/docs/maintainers/RELEASE.md).

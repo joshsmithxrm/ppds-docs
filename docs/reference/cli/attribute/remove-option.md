@@ -15,11 +15,12 @@ ppds attribute remove-option [options]
 | Long | Short | Type | Default | Description |
 | --- | --- | --- | --- | --- |
 | `--column` | `-c` | `string` |  | Logical name of the Choice/Choices column |
+| `--confirm-env` |  | `string` |  | Confirm writing to this environment, by its full URL. Not needed for a sandbox, developer or trial environment, unless it is saved as Production |
 | `--correlation-id` |  | `string` |  | Correlation ID for distributed tracing |
 | `--debug` |  | `bool` |  | Show trace-level diagnostic output |
-| `--dry-run` |  | `bool` |  | Validate that the target option exists, without removing it |
-| `--entity` | `-e` | `string` |  | Logical name of the entity |
-| `--environment` | `-env` | `string` |  | Override the environment URL. Takes precedence over profile's bound environment. |
+| `--dry-run` |  | `bool` |  | Validate target option existence only. Dependencies and deletion feasibility are not checked. No changes persisted. |
+| `--entity` |  | `string` |  | Logical name of the entity |
+| `--environment` | `-e` | `string` |  | Override the environment URL. Takes precedence over profile's bound environment. |
 | `--force` |  | `bool` |  | Skip confirmation prompt |
 | `--label` |  | `string` |  | Target option by label (mutually exclusive with --value) |
 | `--output-format` | `-f` | `OutputFormat` |  | Output format |

@@ -16,13 +16,14 @@ ppds attribute update-option [options]
 | --- | --- | --- | --- | --- |
 | `--color` |  | `string` |  | New hex color (e.g. #FF0000) |
 | `--column` | `-c` | `string` |  | Logical name of the Choice/Choices column |
+| `--confirm-env` |  | `string` |  | Confirm writing to this environment, by its full URL. Not needed for a sandbox, developer or trial environment, unless it is saved as Production |
 | `--correlation-id` |  | `string` |  | Correlation ID for distributed tracing |
 | `--debug` |  | `bool` |  | Show trace-level diagnostic output |
-| `--dry-run` |  | `bool` |  | Validate only, do not persist changes |
-| `--entity` | `-e` | `string` |  | Logical name of the entity |
-| `--environment` | `-env` | `string` |  | Override the environment URL. Takes precedence over profile's bound environment. |
+| `--dry-run` |  | `bool` |  | Validate target option existence only. Dependencies and server feasibility are not checked. No changes persisted. |
+| `--entity` |  | `string` |  | Logical name of the entity |
+| `--environment` | `-e` | `string` |  | Override the environment URL. Takes precedence over profile's bound environment. |
 | `--label` |  | `string` |  | Target option by current label (mutually exclusive with --value) |
-| `--new-label` |  | `string` |  | New label to apply |
+| `--new-label` |  | `string` |  | New label to apply (in the organization's base language) |
 | `--output-format` | `-f` | `OutputFormat` |  | Output format |
 | `--profile` | `-p` | `string` |  | Authentication profile name |
 | `--publish` |  | `bool` |  | Publish the entity after the change |

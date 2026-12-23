@@ -20,10 +20,11 @@ ppds env config [options]
 
 | Long | Short | Type | Default | Description |
 | --- | --- | --- | --- | --- |
-| `--color` | `-c` | `EnvironmentColor?` |  | Status bar color. Valid values: Red, Green, Yellow, Cyan, Blue, Gray, Brown, BrightRed, BrightGreen, BrightYellow, BrightCyan, BrightBlue, White |
+| `--color` |  | `EnvironmentColor?` |  | Status bar color. Valid values: Red, Green, Yellow, Cyan, Blue, Gray, Brown, BrightRed, BrightGreen, BrightYellow, BrightCyan, BrightBlue, White |
+| `--confirm-lower-protection` |  | `string` |  | Acknowledge, for a non-interactive run, a --type change or a --remove that lowers this environment's write protection (for example Production to Development). The value must be the environment URL being configured. |
 | `--label` | `-l` | `string` |  | Short display label for status bar and tabs |
 | `--list` |  | `bool` |  | List all configured environments |
 | `--remove` |  | `bool` |  | Remove configuration for the environment |
-| `--show` | `-s` | `bool` |  | Show current configuration for the environment |
-| `--type` | `-t` | `EnvironmentType?` |  | Environment type (Production, Sandbox, Development, Test, Trial) |
+| `--show` |  | `bool` |  | Show current configuration for the environment |
+| `--type` | `-t` | `string` |  | Environment type (Production, Sandbox, Development, Test, Trial) |
 

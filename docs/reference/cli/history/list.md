@@ -16,9 +16,9 @@ ppds history list [options]
 | --- | --- | --- | --- | --- |
 | `--correlation-id` |  | `string` |  | Correlation ID for distributed tracing |
 | `--debug` |  | `bool` |  | Show trace-level diagnostic output |
-| `--environment` | `-env` | `string` |  | Override the environment URL. Takes precedence over profile's bound environment. |
+| `--environment` | `-e` | `string` |  | Override the environment URL. Takes precedence over profile's bound environment. |
 | `--filter` |  | `string` |  | Filter queries by substring match (case-insensitive) |
-| `--limit` | `-l` | `int` |  | Maximum number of entries to return |
+| `--limit` |  | `int` |  | Maximum number of entries to return |
 | `--output-format` | `-f` | `OutputFormat` |  | Output format |
 | `--profile` | `-p` | `string` |  | Authentication profile name |
 | `--quiet` | `-q` | `bool` |  | Show only warnings and errors |

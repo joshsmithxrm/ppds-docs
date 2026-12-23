@@ -17,7 +17,7 @@ ppds forms find-tab [options]
 | `--correlation-id` |  | `string` |  | Correlation ID for distributed tracing |
 | `--debug` |  | `bool` |  | Show trace-level diagnostic output |
 | `--entity` |  | `string` |  | Entity logical name |
-| `--environment` | `-env` | `string` |  | Override the environment URL. Takes precedence over profile's bound environment. |
+| `--environment` | `-e` | `string` |  | Override the environment URL. Takes precedence over profile's bound environment. |
 | `--form` |  | `string` |  | Name or ID of the form |
 | `--label` |  | `string` |  | Label or name of the tab to find |
 | `--output-format` | `-f` | `OutputFormat` |  | Output format |

@@ -2,7 +2,7 @@
 
 # update
 
-Update an existing Dataverse relationship
+Update an existing one-to-many relationship. Only the cascade settings given change; the others keep their current values. The relationship is read and then written back whole: a change someone else makes in between is overwritten (last writer wins).
 
 ## Usage
 
@@ -14,16 +14,17 @@ ppds relationship update [options]
 
 | Long | Short | Type | Default | Description |
 | --- | --- | --- | --- | --- |
-| `--cascade-assign` |  | `CascadeBehavior?` |  | Updated cascade behavior for assign |
-| `--cascade-delete` |  | `CascadeBehavior?` |  | Updated cascade behavior for delete |
-| `--cascade-merge` |  | `CascadeBehavior?` |  | Updated cascade behavior for merge |
-| `--cascade-reparent` |  | `CascadeBehavior?` |  | Updated cascade behavior for reparent |
-| `--cascade-share` |  | `CascadeBehavior?` |  | Updated cascade behavior for share |
-| `--cascade-unshare` |  | `CascadeBehavior?` |  | Updated cascade behavior for unshare |
+| `--cascade-assign` |  | `string` |  | New cascade behavior for assign: Active, Cascade, NoCascade or UserOwned. Not given: kept as it is |
+| `--cascade-delete` |  | `string` |  | New cascade behavior for delete: Cascade, RemoveLink or Restrict. Not given: kept as it is |
+| `--cascade-merge` |  | `string` |  | New cascade behavior for merge: Cascade or NoCascade. Not given: kept as it is |
+| `--cascade-reparent` |  | `string` |  | New cascade behavior for reparent: Active, Cascade, NoCascade or UserOwned. Not given: kept as it is |
+| `--cascade-share` |  | `string` |  | New cascade behavior for share: Active, Cascade, NoCascade or UserOwned. Not given: kept as it is |
+| `--cascade-unshare` |  | `string` |  | New cascade behavior for unshare: Active, Cascade, NoCascade or UserOwned. Not given: kept as it is |
+| `--confirm-env` |  | `string` |  | Confirm writing to this environment, by its full URL. Not needed for a sandbox, developer or trial environment, unless it is saved as Production |
 | `--correlation-id` |  | `string` |  | Correlation ID for distributed tracing |
 | `--debug` |  | `bool` |  | Show trace-level diagnostic output |
-| `--dry-run` |  | `bool` |  | Validate only, do not persist changes |
-| `--environment` | `-env` | `string` |  | Override the environment URL. Takes precedence over profile's bound environment. |
+| `--dry-run` |  | `bool` |  | Read the relationship's current cascade settings and show each setting before and after. Dependencies and server feasibility are not checked. No changes persisted. |
+| `--environment` | `-e` | `string` |  | Override the environment URL. Takes precedence over profile's bound environment. |
 | `--name` |  | `string` |  | Schema name of the relationship to update |
 | `--output-format` | `-f` | `OutputFormat` |  | Output format |
 | `--profile` | `-p` | `string` |  | Authentication profile name |

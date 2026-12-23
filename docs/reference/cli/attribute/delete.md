@@ -15,11 +15,12 @@ ppds attribute delete [options]
 | Long | Short | Type | Default | Description |
 | --- | --- | --- | --- | --- |
 | `--column` | `-c` | `string` |  | Logical name of the attribute to delete |
+| `--confirm-env` |  | `string` |  | Confirm writing to this environment, by its full URL. Not needed for a sandbox, developer or trial environment, unless it is saved as Production |
 | `--correlation-id` |  | `string` |  | Correlation ID for distributed tracing |
 | `--debug` |  | `bool` |  | Show trace-level diagnostic output |
-| `--dry-run` |  | `bool` |  | Show dependencies without deleting |
-| `--entity` | `-e` | `string` |  | Logical name of the entity containing the attribute |
-| `--environment` | `-env` | `string` |  | Override the environment URL. Takes precedence over profile's bound environment. |
+| `--dry-run` |  | `bool` |  | Read target metadata and deletion dependencies without deleting. Blocking components exit 10 and incomplete checks exit 12, for a dry run and for a real delete that is refused; other failures exit with their own non-zero code (see the exit code table in the CLI README). Other server constraints remain unchecked. |
+| `--entity` |  | `string` |  | Logical name of the entity containing the attribute |
+| `--environment` | `-e` | `string` |  | Override the environment URL. Takes precedence over profile's bound environment. |
 | `--force` |  | `bool` |  | Skip confirmation prompt |
 | `--output-format` | `-f` | `OutputFormat` |  | Output format |
 | `--profile` | `-p` | `string` |  | Authentication profile name |

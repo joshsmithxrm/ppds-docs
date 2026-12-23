@@ -14,12 +14,13 @@ ppds relationship create [options]
 
 | Long | Short | Type | Default | Description |
 | --- | --- | --- | --- | --- |
-| `--cascade-assign` |  | `CascadeBehavior?` |  | Cascade behavior for assign: Cascade, Active, NoCascade, UserOwned |
-| `--cascade-delete` |  | `CascadeBehavior?` |  | Cascade behavior for delete: Cascade, Active, NoCascade, RemoveLink, Restrict |
+| `--cascade-assign` |  | `string` |  | Cascade behavior for assign (one-to-many only): Active, Cascade, NoCascade or UserOwned. Default: NoCascade |
+| `--cascade-delete` |  | `string` |  | Cascade behavior for delete (one-to-many only): Cascade, RemoveLink or Restrict. Default: RemoveLink |
+| `--confirm-env` |  | `string` |  | Confirm writing to this environment, by its full URL. Not needed for a sandbox, developer or trial environment, unless it is saved as Production |
 | `--correlation-id` |  | `string` |  | Correlation ID for distributed tracing |
 | `--debug` |  | `bool` |  | Show trace-level diagnostic output |
-| `--dry-run` |  | `bool` |  | Validate only, do not persist changes |
-| `--environment` | `-env` | `string` |  | Override the environment URL. Takes precedence over profile's bound environment. |
+| `--dry-run` |  | `bool` |  | Validate inputs and solution publisher information only. Target existence, dependencies and server feasibility are not checked. No changes persisted. |
+| `--environment` | `-e` | `string` |  | Override the environment URL. Takes precedence over profile's bound environment. |
 | `--from` |  | `string` |  | Source entity logical name (referenced/parent for 1:N, entity1 for N:N) |
 | `--intersect-entity` |  | `string` |  | Schema name of the intersect entity (many-to-many only). Defaults to --name. |
 | `--lookup-display-name` |  | `string` |  | Display name of the lookup column (one-to-many only) |

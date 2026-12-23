@@ -14,12 +14,14 @@ ppds roles remove [options]
 
 | Name | Required | Description |
 | --- | --- | --- |
-| `role` | yes | Role ID (GUID) or name |
+| `role` | yes | Role ID (GUID) or name. A name must match exactly one role the user holds (of --business-unit, when given) |
 
 ## Options
 
 | Long | Short | Type | Default | Description |
 | --- | --- | --- | --- | --- |
+| `--business-unit` |  | `string` |  | Business unit (name or ID) of the role, when the role is given by name |
+| `--confirm-env` |  | `string` |  | Confirm writing to this environment, by its full URL. Not needed for a sandbox, developer or trial environment, unless it is saved as Production |
 | `--correlation-id` |  | `string` |  | Correlation ID for distributed tracing |
 | `--debug` |  | `bool` |  | Show trace-level diagnostic output |
 | `--environment` | `-e` | `string` |  | Target environment (name, URL, or ID) |

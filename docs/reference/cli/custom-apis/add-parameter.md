@@ -21,13 +21,14 @@ ppds custom-apis add-parameter [options]
 
 | Long | Short | Type | Default | Description |
 | --- | --- | --- | --- | --- |
+| `--confirm-env` |  | `string` |  | Confirm writing to this environment, by its full URL. Not needed for a sandbox, developer or trial environment, unless it is saved as Production |
 | `--correlation-id` |  | `string` |  | Correlation ID for distributed tracing |
 | `--debug` |  | `bool` |  | Show trace-level diagnostic output |
-| `--description` |  | `string` |  | Optional description |
+| `--description` |  | `string` |  | Description (defaults to the display name) |
 | `--direction` |  | `string` |  | Direction: input or output |
 | `--display-name` |  | `string` |  | Display name (defaults to param-name) |
 | `--entity` |  | `string` |  | Logical entity name (required for Entity, EntityCollection, EntityReference types) |
-| `--environment` | `-env` | `string` |  | Override the environment URL. Takes precedence over profile's bound environment. |
+| `--environment` | `-e` | `string` |  | Override the environment URL. Takes precedence over profile's bound environment. |
 | `--optional` |  | `bool` |  | Mark the parameter as optional (input parameters only) |
 | `--output-format` | `-f` | `OutputFormat` |  | Output format |
 | `--profile` | `-p` | `string` |  | Authentication profile name |

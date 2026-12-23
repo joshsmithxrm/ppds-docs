@@ -15,11 +15,12 @@ ppds attribute add-option [options]
 | Long | Short | Type | Default | Description |
 | --- | --- | --- | --- | --- |
 | `--column` | `-c` | `string` |  | Logical name of the Choice/Choices column |
+| `--confirm-env` |  | `string` |  | Confirm writing to this environment, by its full URL. Not needed for a sandbox, developer or trial environment, unless it is saved as Production |
 | `--correlation-id` |  | `string` |  | Correlation ID for distributed tracing |
 | `--debug` |  | `bool` |  | Show trace-level diagnostic output |
-| `--dry-run` |  | `bool` |  | Validate only, do not persist changes |
-| `--entity` | `-e` | `string` |  | Logical name of the entity |
-| `--environment` | `-env` | `string` |  | Override the environment URL. Takes precedence over profile's bound environment. |
+| `--dry-run` |  | `bool` |  | Read option metadata and validate inputs; any derived option value is provisional. Dependencies and server feasibility are not checked. No changes persisted. |
+| `--entity` |  | `string` |  | Logical name of the entity |
+| `--environment` | `-e` | `string` |  | Override the environment URL. Takes precedence over profile's bound environment. |
 | `--option` |  | `string` |  | Option to add: "Label[:Value][:#Color]" |
 | `--output-format` | `-f` | `OutputFormat` |  | Output format |
 | `--profile` | `-p` | `string` |  | Authentication profile name |

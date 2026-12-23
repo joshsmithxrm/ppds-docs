@@ -15,19 +15,20 @@ ppds attribute update [options]
 | Long | Short | Type | Default | Description |
 | --- | --- | --- | --- | --- |
 | `--column` | `-c` | `string` |  | Logical name of the attribute to update |
+| `--confirm-env` |  | `string` |  | Confirm writing to this environment, by its full URL. Not needed for a sandbox, developer or trial environment, unless it is saved as Production |
 | `--correlation-id` |  | `string` |  | Correlation ID for distributed tracing |
 | `--debug` |  | `bool` |  | Show trace-level diagnostic output |
-| `--description` |  | `string` |  | Updated description |
-| `--display-name` |  | `string` |  | Updated display name |
-| `--dry-run` |  | `bool` |  | Validate only, do not persist changes |
-| `--entity` | `-e` | `string` |  | Logical name of the entity containing the attribute |
-| `--environment` | `-env` | `string` |  | Override the environment URL. Takes precedence over profile's bound environment. |
+| `--description` |  | `string` |  | Updated description (in the organization's base language) |
+| `--display-name` |  | `string` |  | Updated display name (in the organization's base language) |
+| `--dry-run` |  | `bool` |  | Validate required inputs only. Target existence, dependencies and server feasibility are not checked. No changes persisted. |
+| `--entity` |  | `string` |  | Logical name of the entity containing the attribute |
+| `--environment` | `-e` | `string` |  | Override the environment URL. Takes precedence over profile's bound environment. |
 | `--max-length` |  | `int?` |  | Updated maximum length |
 | `--output-format` | `-f` | `OutputFormat` |  | Output format |
 | `--profile` | `-p` | `string` |  | Authentication profile name |
 | `--publish` |  | `bool` |  | Publish the entity after the change |
 | `--quiet` | `-q` | `bool` |  | Show only warnings and errors |
-| `--required-level` |  | `string` |  | Updated requirement level: None, Recommended, or Required |
+| `--required-level` |  | `string` |  | Requested level: None, Recommended, Required, ApplicationRequired or SystemRequired. A change is checked before publish. |
 | `--solution` | `-s` | `string` |  | Solution unique name containing the table |
 | `--verbose` | `-v` | `bool` |  | Show detailed output including debug messages |
 

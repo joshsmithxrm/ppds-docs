@@ -20,7 +20,7 @@ ppds env type [options]
 
 | Long | Short | Type | Default | Description |
 | --- | --- | --- | --- | --- |
-| `--color` | `-c` | `EnvironmentColor?` |  | Default color for this type |
+| `--color` |  | `EnvironmentColor?` |  | Default color for this type |
 | `--list` |  | `bool` |  | List all type definitions (built-in + custom) |
 | `--remove` |  | `bool` |  | Remove this custom type definition |
 

@@ -6,22 +6,11 @@ description: Install the PPDS CLI and libraries
 
 # Installation
 
-Install the published Power Platform Developer Suite (PPDS) CLI and libraries.
-
-The current releases are CLI 1.4.3, MCP 1.2.2, and Extension 1.6.3. CLI 1.4.3 and Extension 1.6.3 fix the Solutions panel and the deployment settings sync; see the [CLI changelog](https://github.com/joshsmithxrm/power-platform-developer-suite/blob/Cli-v1.4.3/src/PPDS.Cli/CHANGELOG.md) and the [extension changelog](https://github.com/joshsmithxrm/power-platform-developer-suite/blob/Extension-v1.6.3/src/PPDS.Extension/CHANGELOG.md). The other packages are those of the [October maintenance release](../reference/releases/maintenance-2026-10.md).
-
-:::warning[Data-correctness notice]
-
-SQL run through PPDS 1.x can return rows the statement did not ask for, and an
-UPDATE or DELETE can change rows the WHERE clause did not select. Do not run SQL
-INSERT, UPDATE, DELETE or MERGE with these versions. Read the
-[data-correctness notice](../reference/releases/data-correctness-1x.md).
-
-:::
+Choose the tool you need. [PPDS for VS Code](https://marketplace.visualstudio.com/items?itemName=JoshSmithXRM.power-platform-developer-suite) includes its own daemon. For a terminal or pipeline, install the CLI below.
 
 ## Prerequisites
 
-- [.NET 8.0 SDK](https://dotnet.microsoft.com/download/dotnet/8.0) or later
+- A compatible [.NET SDK](https://dotnet.microsoft.com/download) for the standalone CLI or library you choose. Check the [CLI package requirements](https://www.nuget.org/packages/PPDS.Cli).
 - A Microsoft Power Platform environment
 
 ## CLI Installation
@@ -78,41 +67,15 @@ dotnet add package PPDS.Dataverse
 
 Connection pooling, bulk operations, and resilience for Dataverse.
 
-### Authentication
+### Signing in
 
-```bash
-dotnet add package PPDS.Auth
-```
+PPDS.Dataverse signs in by itself, with a client secret, a certificate or OAuth. You need no other package. For a managed identity and other ways, [get the token yourself](../guides/authentication.md#sign-in-from-c).
 
-Profile storage, credential providers, and Global Discovery Service integration.
-
-### SQL query engine
-
-```bash
-dotnet add package PPDS.Query
-```
-
-SQL execution, FetchXML translation, and an ADO.NET provider for Dataverse.
+PPDS.Auth is no longer published. Version 1.1.2 is the last one and stays on NuGet, without further fixes. If you use it, set the sign-in on the `DataverseConnection` of PPDS.Dataverse instead.
 
 ### Package References
 
-These are the published stable library versions verified on October 30, 2026.
-Use the reference for the library you need; plugin projects target .NET Framework,
-while the other libraries target .NET 8, 9, and 10.
-
-```xml
-<PackageReference Include="PPDS.Plugins" Version="3.0.1" />
-<PackageReference Include="PPDS.Migration" Version="1.2.2" />
-<PackageReference Include="PPDS.Dataverse" Version="1.3.2" />
-<PackageReference Include="PPDS.Auth" Version="1.1.2" />
-<PackageReference Include="PPDS.Query" Version="1.0.2" />
-```
-
-`PPDS.Plugins` retains a `net462` compatibility target and can be referenced by
-plugin projects targeting .NET Framework 4.6.2 through 4.8. This library target
-is distinct from the asset groups accepted when deploying a NuGet plugin
-package. See [plugin package guidance](../guides/plugin-packages.md) for the
-CLI's `net48` acceptance and loose-assembly requirements.
+Use the package feed for current package versions and supported frameworks. When deploying plug-ins, check the [plug-in package guidance](../guides/plugin-packages.md) for the deployment target.
 
 ## Next Steps
 

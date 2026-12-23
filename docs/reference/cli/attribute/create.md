@@ -15,24 +15,25 @@ ppds attribute create [options]
 | Long | Short | Type | Default | Description |
 | --- | --- | --- | --- | --- |
 | `--choice` |  | `string` |  | Attach the Choice/Choices column to an existing GLOBAL option set by name (mutually exclusive with --option/--options/--options-file) |
+| `--confirm-env` |  | `string` |  | Confirm writing to this environment, by its full URL. Not needed for a sandbox, developer or trial environment, unless it is saved as Production |
 | `--correlation-id` |  | `string` |  | Correlation ID for distributed tracing |
 | `--date-time-behavior` |  | `string` |  | DateTime behavior: UserLocal, DateOnly, or TimeZoneIndependent |
 | `--debug` |  | `bool` |  | Show trace-level diagnostic output |
 | `--default-value` |  | `int?` |  | Default value for Choice or Boolean columns |
 | `--description` |  | `string` |  | Description of the attribute |
 | `--display-name` |  | `string` |  | Display name of the attribute |
-| `--dry-run` |  | `bool` |  | Validate only, do not persist changes |
-| `--entity` | `-e` | `string` |  | Logical name of the entity to add the attribute to |
-| `--environment` | `-env` | `string` |  | Override the environment URL. Takes precedence over profile's bound environment. |
+| `--dry-run` |  | `bool` |  | Validate inputs and solution publisher information only. Target existence, dependencies and server feasibility are not checked. No changes persisted. |
+| `--entity` |  | `string` |  | Logical name of the entity to add the attribute to |
+| `--environment` | `-e` | `string` |  | Override the environment URL. Takes precedence over profile's bound environment. |
 | `--false-label` |  | `string` |  | Label for the false value of a Boolean column |
 | `--format` |  | `string` |  | Format for String, Integer, or DateTime columns |
 | `--max-length` |  | `int?` |  | Maximum length for String/Memo columns |
 | `--max-size-kb` |  | `int?` |  | Maximum file size in KB for Image/File columns |
-| `--max-value` |  | `double?` |  | Maximum value for numeric columns |
-| `--min-value` |  | `double?` |  | Minimum value for numeric columns |
+| `--max-value` |  | `double?` |  | Maximum value for Integer, Decimal, Double and Money columns; refused when the type cannot hold it |
+| `--min-value` |  | `double?` |  | Minimum value for Integer, Decimal, Double and Money columns; refused when the type cannot hold it |
 | `--name` |  | `string` |  | Schema name for the new attribute (e.g., new_MyColumn) |
 | `--option` |  | `String[]` |  | Local Choice option "Label[:Value][:#Color]" — repeatable; value derived from --solution when omitted |
-| `--options` |  | `string` |  | [Legacy] Local Choice options as CSV: "Label1=1,Label2=2" |
+| `--options` |  | `string` |  | [Legacy] Local Choice options as CSV: "Label1=1,Label2=2"; a bare Label's value is derived from --solution. Labels cannot contain ',' or '=' in this form; use --option or --options-file for such labels |
 | `--options-file` |  | `string` |  | Path to a JSON file of local Choice options: [\{"label":"..","value":1,"color":"#RRGGBB"\}] |
 | `--output-format` | `-f` | `OutputFormat` |  | Output format |
 | `--precision` |  | `int?` |  | Precision for Decimal, Double, and Money columns |
