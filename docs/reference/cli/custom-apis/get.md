@@ -7,7 +7,7 @@ Get details for a specific Custom API
 ## Usage
 
 ```
-ppds custom-apis get [options]
+ppds custom-apis get <unique-name-or-id> [options]
 ```
 
 ## Arguments

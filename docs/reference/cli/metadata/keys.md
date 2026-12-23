@@ -7,7 +7,7 @@ List alternate keys for an entity
 ## Usage
 
 ```
-ppds metadata keys [options]
+ppds metadata keys <entity> [options]
 ```
 
 ## Arguments

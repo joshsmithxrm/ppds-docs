@@ -7,7 +7,7 @@ Add one or more tables to the app's sitemap navigation
 ## Usage
 
 ```
-ppds model-driven-app add-table [options]
+ppds model-driven-app add-table <entities>... [options]
 ```
 
 ## Arguments

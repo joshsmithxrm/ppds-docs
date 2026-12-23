@@ -7,14 +7,14 @@ Run one read-only SQL SELECT, which Dataverse executes itself
 ## Usage
 
 ```
-ppds query sql [options]
+ppds query sql [<sql>] [options]
 ```
 
 ## Arguments
 
 | Name | Required | Description |
 | --- | --- | --- |
-| `sql` | yes | One SQL SELECT statement. Can be omitted if using --file or --stdin. |
+| `sql` | no | One SQL SELECT statement. Can be omitted if using --file or --stdin. |
 
 ## Options
 

@@ -7,14 +7,14 @@ Publish web resources (alias for ppds publish --type webresource)
 ## Usage
 
 ```
-ppds webresources publish [options]
+ppds webresources publish [<names>...] [options]
 ```
 
 ## Arguments
 
 | Name | Required | Description |
 | --- | --- | --- |
-| `names` | yes | Web resource names, partial names, or GUIDs to publish |
+| `names` | no | Web resource names, partial names, or GUIDs to publish |
 
 ## Options
 

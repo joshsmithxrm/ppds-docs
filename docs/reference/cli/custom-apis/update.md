@@ -7,7 +7,7 @@ Update an existing Custom API
 ## Usage
 
 ```
-ppds custom-apis update [options]
+ppds custom-apis update <unique-name-or-id> [options]
 ```
 
 ## Arguments

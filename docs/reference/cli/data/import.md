@@ -18,7 +18,7 @@ ppds data import [options]
 | `--bypass-plugins` |  | `string` |  | Bypass custom plugin execution: sync, async, or all (requires prvBypassCustomBusinessLogic privilege) |
 | `--confirm-env` |  | `string` |  | Confirm writing to this environment, by its full URL. Not needed for a sandbox, developer or trial environment, unless it is saved as Production |
 | `--continue-on-error` |  | `bool` |  | Go on with the other records when a record fails. By default the command stops at the first error: no further rows are sent to any table, and requests already sent finish |
-| `--data` | `-d` | `FileInfo` |  | Path to data.zip file |
+| `--data` | `-d` | `FileInfo` |  | [Required] Path to data.zip file |
 | `--debug` |  | `bool` |  | Enable diagnostic logging output |
 | `--environment` | `-e` | `string` |  | Override the environment URL. Takes precedence over profile's bound environment. |
 | `--error-report` |  | `FileInfo` |  | Use a new base path per import. The last extension is removed. After validation, errors stream to .errors.jsonl and progress to .progress.log. Completion writes .summary.json. Existing files are never overwritten. |

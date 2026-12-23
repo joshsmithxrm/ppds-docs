@@ -7,7 +7,7 @@ List relationships for an entity
 ## Usage
 
 ```
-ppds metadata relationships [options]
+ppds metadata relationships <entity> [options]
 ```
 
 ## Arguments

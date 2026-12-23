@@ -22,7 +22,7 @@ ppds data update [options]
 | `--correlation-id` |  | `string` |  | Correlation ID for distributed tracing |
 | `--debug` |  | `bool` |  | Show trace-level diagnostic output |
 | `--dry-run` |  | `bool` |  | Show the number of records, the current and new values (of up to 10 records; of every record with -f json) and a review code for --reviewed, without updating |
-| `--entity` |  | `string` |  | Target entity logical name |
+| `--entity` |  | `string` |  | [Required] Target entity logical name |
 | `--environment` | `-e` | `string` |  | Override the environment URL. Takes precedence over profile's bound environment. |
 | `--file` |  | `FileInfo` |  | Path to a CSV file of records to update, UTF-8 with or without a byte order mark: a header row, the table's primary id column (or --id-column) and the columns to update; RFC 4180 quoting. An empty cell clears its column. A file that is not UTF-8, a malformed row, a bad or repeated id or a value not in its column's form refuses the whole file before anything is written |
 | `--filter` |  | `string` |  | SQL condition selecting the records to update (e.g., "statecode = 0 AND name like 'Contoso%'"): a column compared with a literal, IN, LIKE, IS NULL or BETWEEN, joined by AND and OR; a choice or status column by its number, a yes/no column by 0 or 1; anything else is refused before any record is read |

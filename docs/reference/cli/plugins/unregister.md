@@ -7,7 +7,7 @@ Unregister plugin entities from Dataverse
 ## Usage
 
 ```
-ppds plugins unregister [options]
+ppds plugins unregister <type> <name-or-id> [options]
 ```
 
 ## Arguments

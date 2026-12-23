@@ -7,7 +7,7 @@ Get details for a specific data source
 ## Usage
 
 ```
-ppds data-sources get [options]
+ppds data-sources get <name-or-id> [options]
 ```
 
 ## Arguments

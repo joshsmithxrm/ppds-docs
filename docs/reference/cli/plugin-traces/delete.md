@@ -7,14 +7,14 @@ Delete plugin trace logs
 ## Usage
 
 ```
-ppds plugin-traces delete [options]
+ppds plugin-traces delete [<trace-id>] [options]
 ```
 
 ## Arguments
 
 | Name | Required | Description |
 | --- | --- | --- |
-| `trace-id` | yes | The plugin trace ID to delete |
+| `trace-id` | no | The plugin trace ID to delete |
 
 ## Options
 

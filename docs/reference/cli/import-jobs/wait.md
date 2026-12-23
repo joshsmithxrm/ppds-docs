@@ -7,7 +7,7 @@ Wait for an import job to complete, and fail when the import failed
 ## Usage
 
 ```
-ppds import-jobs wait [options]
+ppds import-jobs wait <id> [options]
 ```
 
 ## Arguments

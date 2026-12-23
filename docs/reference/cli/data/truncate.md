@@ -22,7 +22,7 @@ ppds data truncate [options]
 | `--correlation-id` |  | `string` |  | Correlation ID for distributed tracing |
 | `--debug` |  | `bool` |  | Show trace-level diagnostic output |
 | `--dry-run` |  | `bool` |  | Preview record count without deleting |
-| `--entity` |  | `string` |  | Entity logical name to truncate (delete ALL records) |
+| `--entity` |  | `string` |  | [Required] Entity logical name to truncate (delete ALL records) |
 | `--environment` | `-e` | `string` |  | Override the environment URL. Takes precedence over profile's bound environment. |
 | `--force` |  | `bool` |  | Skip confirmation prompt (required for non-interactive execution) |
 | `--output-format` | `-f` | `OutputFormat` |  | Output format |

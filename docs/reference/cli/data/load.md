@@ -22,9 +22,9 @@ ppds data load [options]
 | `--continue-on-error` |  | `bool` |  | Go on with the other records when a record fails. By default the command stops at the first error |
 | `--debug` |  | `bool` |  | Enable diagnostic logging output |
 | `--dry-run` |  | `bool` |  | Validate without writing to Dataverse |
-| `--entity` |  | `string` |  | Target entity logical name |
+| `--entity` |  | `string` |  | [Required] Target entity logical name |
 | `--environment` | `-e` | `string` |  | Override the environment URL. Takes precedence over profile's bound environment. |
-| `--file` |  | `FileInfo` |  | Path to the CSV file: UTF-8, with or without a byte order mark; comma-separated, RFC 4180 quoting |
+| `--file` |  | `FileInfo` |  | [Required] Path to the CSV file: UTF-8, with or without a byte order mark; comma-separated, RFC 4180 quoting |
 | `--generate-mapping` |  | `FileInfo` |  | Generate mapping template to specified file |
 | `--key` | `-k` | `string` |  | Alternate key field(s) for upsert. Comma-separated for composite keys. |
 | `--mapping` | `-m` | `FileInfo` |  | Path to column mapping JSON file. Names are case-sensitive; repeated or unknown entries are refused. A lookup with matchBy 'field' compares the key field's text ignoring case |

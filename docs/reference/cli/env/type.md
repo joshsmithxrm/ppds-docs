@@ -7,14 +7,14 @@ Manage custom environment type definitions
 ## Usage
 
 ```
-ppds env type [options]
+ppds env type [<name>] [options]
 ```
 
 ## Arguments
 
 | Name | Required | Description |
 | --- | --- | --- |
-| `name` | yes | Type name (Production, Sandbox, Development, Test, Trial) |
+| `name` | no | Type name (Production, Sandbox, Development, Test, Trial) |
 
 ## Options
 

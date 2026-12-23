@@ -7,7 +7,7 @@ Unregister a Custom API from Dataverse
 ## Usage
 
 ```
-ppds custom-apis unregister [options]
+ppds custom-apis unregister <unique-name-or-id> [options]
 ```
 
 ## Arguments

@@ -7,7 +7,7 @@ Assign a role to a user
 ## Usage
 
 ```
-ppds roles assign [options]
+ppds roles assign <role> [options]
 ```
 
 ## Arguments
@@ -28,6 +28,6 @@ ppds roles assign [options]
 | `--output-format` | `-f` | `OutputFormat` |  | Output format |
 | `--profile` | `-p` | `string` |  | Authentication profile to use |
 | `--quiet` | `-q` | `bool` |  | Show only warnings and errors |
-| `--user` | `-u` | `string` |  | User ID (GUID) or domain name |
+| `--user` | `-u` | `string` |  | [Required] User ID (GUID) or domain name |
 | `--verbose` | `-v` | `bool` |  | Show detailed output including debug messages |
 

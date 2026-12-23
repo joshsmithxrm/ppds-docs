@@ -7,7 +7,7 @@ Create a new web resource from a local file
 ## Usage
 
 ```
-ppds webresources create [options]
+ppds webresources create <file> [options]
 ```
 
 ## Arguments
@@ -25,7 +25,7 @@ ppds webresources create [options]
 | `--debug` |  | `bool` |  | Show trace-level diagnostic output |
 | `--display-name` |  | `string` |  | Display name (defaults to the logical name) |
 | `--environment` | `-e` | `string` |  | Override the environment URL. Takes precedence over profile's bound environment. |
-| `--name` |  | `string` |  | Logical name for the new web resource (e.g., new_/icons/vet.svg) |
+| `--name` |  | `string` |  | [Required] Logical name for the new web resource (e.g., new_/icons/vet.svg) |
 | `--output-format` | `-f` | `OutputFormat` |  | Output format |
 | `--profile` | `-p` | `string` |  | Authentication profile name |
 | `--publish` |  | `bool` |  | Publish the web resource after creation (required before it is visible to apps) |

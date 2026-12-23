@@ -15,7 +15,7 @@ ppds plugins deploy [options]
 | Long | Short | Type | Default | Description |
 | --- | --- | --- | --- | --- |
 | `--clean` |  | `bool` |  | Version 1.0/missing: delete orphaned steps. Version 2.0: delete only owned images not listed on configured steps; orphaned steps are kept and reported as drift (exit 1) until removed with 'ppds plugins unregister step &lt;step-id&gt;' (add --cascade if it has images) |
-| `--config` |  | `FileInfo` |  | Path to registrations.json |
+| `--config` |  | `FileInfo` |  | [Required] Path to registrations.json |
 | `--confirm-env` |  | `string` |  | Confirm writing to this environment, by its full URL. Not needed for a sandbox, developer or trial environment, unless it is saved as Production |
 | `--correlation-id` |  | `string` |  | Correlation ID for distributed tracing |
 | `--debug` |  | `bool` |  | Show trace-level diagnostic output |

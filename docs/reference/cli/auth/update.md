@@ -15,6 +15,6 @@ ppds auth update [options]
 | Long | Short | Type | Default | Description |
 | --- | --- | --- | --- | --- |
 | `--environment` | `-e` | `string` |  | Default environment, named exactly: URL, unique name, display name or ID |
-| `--index` | `-i` | `int` |  | The index of the profile to update |
+| `--index` | `-i` | `int` |  | [Required] The index of the profile to update |
 | `--name` | `-n` | `string` |  | The name to give this profile (max 30 characters) |
 

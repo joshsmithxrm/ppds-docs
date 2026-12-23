@@ -22,7 +22,7 @@ ppds data delete [options]
 | `--correlation-id` |  | `string` |  | Correlation ID for distributed tracing |
 | `--debug` |  | `bool` |  | Show trace-level diagnostic output |
 | `--dry-run` |  | `bool` |  | Show the number of records, their names (of up to 10 records; of every record with -f json) and a review code for --reviewed, without deleting |
-| `--entity` |  | `string` |  | Target entity logical name |
+| `--entity` |  | `string` |  | [Required] Target entity logical name |
 | `--environment` | `-e` | `string` |  | Override the environment URL. Takes precedence over profile's bound environment. |
 | `--file` |  | `FileInfo` |  | Path to file containing record IDs (JSON array or CSV with a header row); each id must be exact: an id is 36 characters, hexadecimal digits with hyphens as 8-4-4-4-12 (either letter case), optionally in one pair of braces; not all zeros, no spaces |
 | `--filter` |  | `string` |  | SQL condition selecting the records to delete (e.g., "name like '%test%' AND statecode = 1"): a column compared with a literal, IN, LIKE, IS NULL or BETWEEN, joined by AND and OR; a choice or status column by its number, a yes/no column by 0 or 1; anything else is refused before any record is read |

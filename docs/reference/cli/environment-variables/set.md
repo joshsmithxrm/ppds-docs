@@ -7,7 +7,7 @@ Set an environment variable value
 ## Usage
 
 ```
-ppds environment-variables set [options]
+ppds environment-variables set <schemaName> <value> [options]
 ```
 
 ## Arguments

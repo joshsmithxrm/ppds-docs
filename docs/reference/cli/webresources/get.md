@@ -7,7 +7,7 @@ Get web resource content
 ## Usage
 
 ```
-ppds webresources get [options]
+ppds webresources get <name> [options]
 ```
 
 ## Arguments

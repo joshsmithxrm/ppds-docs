@@ -7,14 +7,14 @@ Display plugin execution timeline as a hierarchy tree
 ## Usage
 
 ```
-ppds plugin-traces timeline [options]
+ppds plugin-traces timeline [<trace-id>] [options]
 ```
 
 ## Arguments
 
 | Name | Required | Description |
 | --- | --- | --- |
-| `trace-id` | yes | Trace ID of any execution in the request — the timeline shows all related traces via the correlation ID |
+| `trace-id` | no | Trace ID of any execution in the request — the timeline shows all related traces via the correlation ID |
 
 ## Options
 

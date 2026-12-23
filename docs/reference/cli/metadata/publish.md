@@ -7,14 +7,14 @@ Publish entity metadata (alias for ppds publish --type entity)
 ## Usage
 
 ```
-ppds metadata publish [options]
+ppds metadata publish [<names>...] [options]
 ```
 
 ## Arguments
 
 | Name | Required | Description |
 | --- | --- | --- |
-| `names` | yes | Entity logical names to publish |
+| `names` | no | Entity logical names to publish |
 
 ## Options
 

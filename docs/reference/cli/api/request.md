@@ -24,7 +24,7 @@ ppds api request [options]
 | `--include` |  | `bool` |  | Include HTTP status line and response headers in output |
 | `--method` | `-X` | `string` |  | HTTP method (default: GET) |
 | `--output-format` | `-f` | `OutputFormat` |  | Output format |
-| `--path` |  | `string` |  | Relative URL path (e.g., /api/data/v9.2/accounts) |
+| `--path` |  | `string` |  | [Required] Relative URL path (e.g., /api/data/v9.2/accounts) |
 | `--profile` | `-p` | `string` |  | Authentication profile to use (default: active profile) |
 | `--quiet` | `-q` | `bool` |  | Show only warnings and errors |
 | `--verbose` | `-v` | `bool` |  | Show detailed output including debug messages |

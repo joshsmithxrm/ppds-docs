@@ -7,7 +7,7 @@ Update plugin bindings on an existing data provider
 ## Usage
 
 ```
-ppds data-providers update [options]
+ppds data-providers update <name-or-id> [options]
 ```
 
 ## Arguments

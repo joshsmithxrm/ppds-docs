@@ -7,7 +7,7 @@ Update an existing web resource's content from a local file
 ## Usage
 
 ```
-ppds webresources update [options]
+ppds webresources update <name> <file> [options]
 ```
 
 ## Arguments

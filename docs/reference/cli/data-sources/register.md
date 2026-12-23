@@ -7,7 +7,7 @@ Register a new data source entity in Dataverse
 ## Usage
 
 ```
-ppds data-sources register [options]
+ppds data-sources register <name> [options]
 ```
 
 ## Arguments

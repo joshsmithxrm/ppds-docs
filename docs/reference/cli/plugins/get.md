@@ -7,7 +7,7 @@ Get details for a specific plugin entity
 ## Usage
 
 ```
-ppds plugins get [options]
+ppds plugins get <type> <name-or-id> [options]
 ```
 
 ## Arguments

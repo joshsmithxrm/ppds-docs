@@ -7,7 +7,7 @@ Unregister a data provider from Dataverse
 ## Usage
 
 ```
-ppds data-providers unregister [options]
+ppds data-providers unregister <name-or-id> [options]
 ```
 
 ## Arguments

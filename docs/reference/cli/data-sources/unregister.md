@@ -7,7 +7,7 @@ Unregister a data source
 ## Usage
 
 ```
-ppds data-sources unregister [options]
+ppds data-sources unregister <name-or-id> [options]
 ```
 
 ## Arguments

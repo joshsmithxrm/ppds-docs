@@ -7,14 +7,14 @@ Configure environment display settings (label, type, color)
 ## Usage
 
 ```
-ppds env config [options]
+ppds env config [<url>] [options]
 ```
 
 ## Arguments
 
 | Name | Required | Description |
 | --- | --- | --- |
-| `url` | yes | Environment URL to configure |
+| `url` | no | Environment URL to configure |
 
 ## Options
 

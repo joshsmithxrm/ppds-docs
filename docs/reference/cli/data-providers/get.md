@@ -7,7 +7,7 @@ Get details for a specific data provider
 ## Usage
 
 ```
-ppds data-providers get [options]
+ppds data-providers get <name-or-id> [options]
 ```
 
 ## Arguments

@@ -7,7 +7,7 @@ Push locally-modified web resources back to Dataverse
 ## Usage
 
 ```
-ppds webresources push [options]
+ppds webresources push <folder> [options]
 ```
 
 ## Arguments

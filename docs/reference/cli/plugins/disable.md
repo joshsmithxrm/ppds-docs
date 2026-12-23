@@ -7,7 +7,7 @@ Disable a plugin processing step
 ## Usage
 
 ```
-ppds plugins disable [options]
+ppds plugins disable <step-name-or-id> [options]
 ```
 
 ## Arguments

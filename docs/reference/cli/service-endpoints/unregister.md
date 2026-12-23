@@ -7,7 +7,7 @@ Unregister a service endpoint from Dataverse
 ## Usage
 
 ```
-ppds service-endpoints unregister [options]
+ppds service-endpoints unregister <name-or-id> [options]
 ```
 
 ## Arguments

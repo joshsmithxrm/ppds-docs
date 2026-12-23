@@ -7,14 +7,14 @@ Get plugin traces related by correlation ID or record
 ## Usage
 
 ```
-ppds plugin-traces related [options]
+ppds plugin-traces related [<trace-id>] [options]
 ```
 
 ## Arguments
 
 | Name | Required | Description |
 | --- | --- | --- |
-| `trace-id` | yes | The plugin trace ID (gets correlation ID from this trace) |
+| `trace-id` | no | The plugin trace ID (gets correlation ID from this trace) |
 
 ## Options
 

@@ -17,15 +17,15 @@ ppds forms reorder-fields-strict [options]
 | `--confirm-env` |  | `string` |  | Confirm writing to this environment, by its full URL. Not needed for a sandbox, developer or trial environment, unless it is saved as Production |
 | `--correlation-id` |  | `string` |  | Correlation ID for distributed tracing |
 | `--debug` |  | `bool` |  | Show trace-level diagnostic output |
-| `--entity` |  | `string` |  | Entity logical name |
+| `--entity` |  | `string` |  | [Required] Entity logical name |
 | `--environment` | `-e` | `string` |  | Override the environment URL. Takes precedence over profile's bound environment. |
-| `--fields` |  | `string` |  | Complete comma-separated permutation of existing section fields; no additions or removals |
-| `--form` |  | `string` |  | Form name or ID |
+| `--fields` |  | `string` |  | [Required] Complete comma-separated permutation of existing section fields; no additions or removals |
+| `--form` |  | `string` |  | [Required] Form name or ID |
 | `--output-format` | `-f` | `OutputFormat` |  | Output format |
 | `--profile` | `-p` | `string` |  | Authentication profile name |
 | `--publish` |  | `bool` |  | Publish all pending table customizations after the layout operation |
 | `--quiet` | `-q` | `bool` |  | Show only warnings and errors |
-| `--section` |  | `string` |  | Section label, name or ID |
+| `--section` |  | `string` |  | [Required] Section label, name or ID |
 | `--solution` |  | `string` |  | Solution unique name to associate after the layout operation |
 | `--verbose` | `-v` | `bool` |  | Show detailed output including debug messages |
 

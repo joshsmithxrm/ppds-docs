@@ -16,7 +16,7 @@ ppds plugins extract [options]
 | --- | --- | --- | --- | --- |
 | `--correlation-id` |  | `string` |  | Correlation ID for distributed tracing |
 | `--debug` |  | `bool` |  | Show trace-level diagnostic output |
-| `--input` |  | `FileInfo` |  | Path to assembly (.dll) or plugin package (.nupkg) |
+| `--input` |  | `FileInfo` |  | [Required] Path to assembly (.dll) or plugin package (.nupkg) |
 | `--output` | `-o` | `FileInfo` |  | Output file path (default: registrations.json in input directory) |
 | `--output-format` | `-f` | `OutputFormat` |  | Output format |
 | `--overwrite` |  | `bool` |  | Replace an existing file instead of merging into it |

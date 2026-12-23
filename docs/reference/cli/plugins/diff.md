@@ -14,7 +14,7 @@ ppds plugins diff [options]
 
 | Long | Short | Type | Default | Description |
 | --- | --- | --- | --- | --- |
-| `--config` |  | `FileInfo` |  | Path to registrations.json |
+| `--config` |  | `FileInfo` |  | [Required] Path to registrations.json |
 | `--correlation-id` |  | `string` |  | Correlation ID for distributed tracing |
 | `--debug` |  | `bool` |  | Show trace-level diagnostic output |
 | `--environment` | `-e` | `string` |  | Override the environment URL. Takes precedence over profile's bound environment. |

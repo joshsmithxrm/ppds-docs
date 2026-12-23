@@ -7,7 +7,7 @@ List attributes for an entity
 ## Usage
 
 ```
-ppds metadata attributes [options]
+ppds metadata attributes <entity> [options]
 ```
 
 ## Arguments

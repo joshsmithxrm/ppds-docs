@@ -7,7 +7,7 @@ Set or clear the implementing plugin type on a Custom API
 ## Usage
 
 ```
-ppds custom-apis set-plugin [options]
+ppds custom-apis set-plugin <unique-name-or-id> [options]
 ```
 
 ## Arguments

@@ -7,7 +7,7 @@ Update a data source (no mutable attributes; see help)
 ## Usage
 
 ```
-ppds data-sources update [options]
+ppds data-sources update <name-or-id> [options]
 ```
 
 ## Arguments

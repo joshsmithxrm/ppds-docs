@@ -7,7 +7,7 @@ Pull web resources to a local folder with tracking metadata
 ## Usage
 
 ```
-ppds webresources pull [options]
+ppds webresources pull <folder> [options]
 ```
 
 ## Arguments

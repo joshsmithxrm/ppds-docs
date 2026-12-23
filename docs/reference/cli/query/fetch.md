@@ -7,14 +7,14 @@ Execute a FetchXML query against Dataverse
 ## Usage
 
 ```
-ppds query fetch [options]
+ppds query fetch [<fetchxml>] [options]
 ```
 
 ## Arguments
 
 | Name | Required | Description |
 | --- | --- | --- |
-| `fetchxml` | yes | FetchXML query string. Can be omitted if using --file or --stdin. |
+| `fetchxml` | no | FetchXML query string. Can be omitted if using --file or --stdin. |
 
 ## Options
 

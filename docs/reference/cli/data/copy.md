@@ -22,13 +22,13 @@ ppds data copy [options]
 | `--debug` |  | `bool` |  | Enable diagnostic logging output |
 | `--output-format` | `-f` | `OutputFormat` |  | Output format |
 | `--parallel` |  | `int` |  | Maximum concurrent entity exports (only applies when schema contains multiple entities) |
-| `--schema` |  | `FileInfo` |  | Path to schema.xml file |
+| `--schema` |  | `FileInfo` |  | [Required] Path to schema.xml file |
 | `--skip-missing-columns` |  | `bool` |  | Skip columns that exist in source but not in target environment (prevents schema mismatch errors) |
 | `--skip-unresolved-lookups` |  | `bool` |  | Omit unresolved optional lookups and report each omission. Required lookups still fail. Immediate lookups use user mappings first, then confirmed writes. An attempted but unconfirmed write leaves the lookup unresolved. Other lookups are sent with their source ID, including to records outside the data, and Dataverse accepts or rejects them. |
-| `--source-env` | `-se` | `string` |  | Source environment - accepts URL, friendly name, unique name, or ID |
+| `--source-env` | `-se` | `string` |  | [Required] Source environment - accepts URL, friendly name, unique name, or ID |
 | `--source-profile` | `-sp` | `string` |  | Authentication profile for source environment (defaults to active profile) |
 | `--strip-owner-fields` |  | `bool` |  | Strip ownership fields (ownerid, createdby, modifiedby) allowing Dataverse to assign current user |
-| `--target-env` | `-te` | `string` |  | Target environment - accepts URL, friendly name, unique name, or ID |
+| `--target-env` | `-te` | `string` |  | [Required] Target environment - accepts URL, friendly name, unique name, or ID |
 | `--target-profile` | `-tp` | `string` |  | Authentication profile(s) for target environment - comma-separated for parallel imports (defaults to active profile) |
 | `--temp-dir` |  | `DirectoryInfo` |  | Temporary directory for intermediate data file (default: system temp) |
 | `--user-mapping` |  | `FileInfo` |  | Path to user mapping XML file for remapping user references. An owner who is not in the file: a new record belongs to the user who runs the copy, and an existing record keeps its owner. The copy says how many records this affects. useCurrentUserAsDefault="false" in the file sends such owners unchanged. Any other user who is not in the file is sent unchanged |

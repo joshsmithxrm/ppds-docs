@@ -7,7 +7,7 @@ Import a solution from a ZIP file
 ## Usage
 
 ```
-ppds solutions import [options]
+ppds solutions import <file> [options]
 ```
 
 ## Arguments

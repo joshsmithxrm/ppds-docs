@@ -7,7 +7,7 @@ Update display name or description of a Custom API parameter
 ## Usage
 
 ```
-ppds custom-apis update-parameter [options]
+ppds custom-apis update-parameter <api-name> <param-name> [options]
 ```
 
 ## Arguments

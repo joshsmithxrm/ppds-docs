@@ -7,7 +7,7 @@ Get details for a specific service endpoint
 ## Usage
 
 ```
-ppds service-endpoints get [options]
+ppds service-endpoints get <name-or-id> [options]
 ```
 
 ## Arguments

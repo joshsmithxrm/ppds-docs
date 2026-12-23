@@ -7,7 +7,7 @@ Show role details and assigned users
 ## Usage
 
 ```
-ppds roles show [options]
+ppds roles show <role> [options]
 ```
 
 ## Arguments

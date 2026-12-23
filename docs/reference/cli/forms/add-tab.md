@@ -19,11 +19,11 @@ ppds forms add-tab [options]
 | `--confirm-env` |  | `string` |  | Confirm writing to this environment, by its full URL. Not needed for a sandbox, developer or trial environment, unless it is saved as Production |
 | `--correlation-id` |  | `string` |  | Correlation ID for distributed tracing |
 | `--debug` |  | `bool` |  | Show trace-level diagnostic output |
-| `--entity` |  | `string` |  | Entity logical name |
+| `--entity` |  | `string` |  | [Required] Entity logical name |
 | `--environment` | `-e` | `string` |  | Override the environment URL. Takes precedence over profile's bound environment. |
 | `--expanded` |  | `bool?` |  | Whether the tab is expanded by default |
-| `--form` |  | `string` |  | Name or ID of the form |
-| `--label` |  | `string` |  | Label for the new tab |
+| `--form` |  | `string` |  | [Required] Name or ID of the form |
+| `--label` |  | `string` |  | [Required] Label for the new tab |
 | `--output-format` | `-f` | `OutputFormat` |  | Output format |
 | `--profile` | `-p` | `string` |  | Authentication profile name |
 | `--publish` |  | `bool` |  | Publish all pending customizations for this table after writing |

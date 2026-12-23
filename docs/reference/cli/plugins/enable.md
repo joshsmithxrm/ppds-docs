@@ -7,7 +7,7 @@ Enable a plugin processing step
 ## Usage
 
 ```
-ppds plugins enable [options]
+ppds plugins enable <step-name-or-id> [options]
 ```
 
 ## Arguments

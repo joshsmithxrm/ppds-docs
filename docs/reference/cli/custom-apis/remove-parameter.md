@@ -7,7 +7,7 @@ Remove a request parameter or response property from a Custom API
 ## Usage
 
 ```
-ppds custom-apis remove-parameter [options]
+ppds custom-apis remove-parameter <api-name> <param-name> [options]
 ```
 
 ## Arguments

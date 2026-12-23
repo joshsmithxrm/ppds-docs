@@ -14,5 +14,5 @@ ppds env select [options]
 
 | Long | Short | Type | Default | Description |
 | --- | --- | --- | --- | --- |
-| `--environment` | `-e` | `string` |  | Default environment, named exactly: URL, unique name, display name or ID |
+| `--environment` | `-e` | `string` |  | [Required] Default environment, named exactly: URL, unique name, display name or ID |
 

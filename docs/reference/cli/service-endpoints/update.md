@@ -7,7 +7,7 @@ Update an existing service endpoint
 ## Usage
 
 ```
-ppds service-endpoints update [options]
+ppds service-endpoints update <name-or-id> [options]
 ```
 
 ## Arguments

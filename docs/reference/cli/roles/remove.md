@@ -7,7 +7,7 @@ Remove a role from a user
 ## Usage
 
 ```
-ppds roles remove [options]
+ppds roles remove <role> [options]
 ```
 
 ## Arguments
@@ -28,6 +28,6 @@ ppds roles remove [options]
 | `--output-format` | `-f` | `OutputFormat` |  | Output format |
 | `--profile` | `-p` | `string` |  | Authentication profile to use |
 | `--quiet` | `-q` | `bool` |  | Show only warnings and errors |
-| `--user` | `-u` | `string` |  | User ID (GUID) or domain name |
+| `--user` | `-u` | `string` |  | [Required] User ID (GUID) or domain name |
 | `--verbose` | `-v` | `bool` |  | Show detailed output including debug messages |
 

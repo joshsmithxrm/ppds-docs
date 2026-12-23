@@ -14,7 +14,7 @@ ppds plugins clean [options]
 
 | Long | Short | Type | Default | Description |
 | --- | --- | --- | --- | --- |
-| `--config` |  | `FileInfo` |  | Path to registrations.json |
+| `--config` |  | `FileInfo` |  | [Required] Path to registrations.json |
 | `--confirm-env` |  | `string` |  | Confirm writing to this environment, by its full URL. Not needed for a sandbox, developer or trial environment, unless it is saved as Production |
 | `--correlation-id` |  | `string` |  | Correlation ID for distributed tracing |
 | `--debug` |  | `bool` |  | Show trace-level diagnostic output |
