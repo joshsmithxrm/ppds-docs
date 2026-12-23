@@ -18,6 +18,8 @@ The Power Platform Developer Suite (PPDS) ships a set of focused .NET libraries 
 | [`PPDS.Plugins`](https://www.nuget.org/packages/PPDS.Plugins) | `3.0.1` | `net462` | Declarative attributes for plugin steps, images, and Custom APIs |
 | [`PPDS.Query`](https://www.nuget.org/packages/PPDS.Query) | `1.0.2` | `net8.0;net9.0;net10.0` | SQL engine, FetchXML translation, and ADO.NET provider |
 
+This page describes version 1.x. From 2.0, `PPDS.Auth` and `PPDS.Query` are no longer published, and fewer types are public: see [Upgrade to PPDS 2.0](../../guides/upgrade-to-2.0.md#net-libraries).
+
 Versions above were verified from public packages on October 30, 2026.
 See the [maintenance release notes](../releases/maintenance-2026-10.md) for
 the changes and validation scope.
@@ -109,9 +111,16 @@ using PPDS.Dataverse.DependencyInjection;
 using PPDS.Dataverse.Pooling;
 
 var services = new ServiceCollection();
+services.AddLogging();
 services.AddDataverseConnectionPool(options =>
 {
-    options.Connections.Add(new DataverseConnection("Primary", connectionString));
+    options.Connections.Add(new DataverseConnection("Primary")
+    {
+        Url = "https://yourorg.crm.dynamics.com",
+        TenantId = "<tenant-id>",
+        ClientId = "<app-id>",
+        ClientSecret = Environment.GetEnvironmentVariable("DATAVERSE_SECRET")
+    });
     options.Pool.MaxPoolSize = 50;
 });
 
@@ -156,16 +165,25 @@ dotnet add package PPDS.Migration
 
 ```csharp
 using Microsoft.Extensions.DependencyInjection;
+using PPDS.Dataverse.BulkOperations;
 using PPDS.Dataverse.Configuration;
 using PPDS.Dataverse.DependencyInjection;
+using PPDS.Dataverse.Pooling;
 using PPDS.Migration.DependencyInjection;
 using PPDS.Migration.Export;
 using PPDS.Migration.Import;
 
 var services = new ServiceCollection();
+services.AddLogging();
 services.AddDataverseConnectionPool(options =>
 {
-    options.Connections.Add(new DataverseConnection("Primary", connectionString));
+    options.Connections.Add(new DataverseConnection("Primary")
+    {
+        Url = "https://yourorg.crm.dynamics.com",
+        TenantId = "<tenant-id>",
+        ClientId = "<app-id>",
+        ClientSecret = Environment.GetEnvironmentVariable("DATAVERSE_SECRET")
+    });
 });
 services.AddDataverseMigration();
 
@@ -176,11 +194,11 @@ var importer = provider.GetRequiredService<IImporter>();
 var exportResult = await exporter.ExportAsync(
     schemaPath: "./schema.xml",
     outputPath: "./export/data.zip",
-    options: new ExportOptions { MaxDegreeOfParallelism = 8 });
+    options: new ExportOptions { DegreeOfParallelism = 8 });
 
 var importResult = await importer.ImportAsync(
     dataPath: "./export/data.zip",
-    options: new ImportOptions { BypassCustomPluginExecution = true });
+    options: new ImportOptions { BypassCustomPlugins = CustomLogicBypass.All });
 ```
 
 `AddDataverseMigration` throws `InvalidOperationException` if `AddDataverseConnectionPool` has not been called first — the importer and exporter require a registered `IDataverseConnectionPool`.
