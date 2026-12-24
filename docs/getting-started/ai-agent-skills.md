@@ -1,19 +1,19 @@
 ---
 sidebar_position: 2
-title: Skills for AI agents
-description: PPDS Skills were written for PPDS 1.x and don't fit PPDS 2.0
+title: Use PPDS with an AI agent
+description: How an AI agent works with PPDS 2.0, and why the skills for PPDS 1.x don't fit it
 ---
 
-# Skills for AI agents
+# Use PPDS with an AI agent
 
-:::warning[Not for PPDS 2.0]
+:::warning[PPDS Skills are not for PPDS 2.0]
 
 [PPDS Skills](https://github.com/joshsmithxrm/ppds-skills) 0.1.2 and earlier were written for PPDS 1.x. They name
 commands that PPDS 2.0 removed or renamed, so don't use them with 2.0.
 
 :::
 
-## Use PPDS 2.0 with an agent
+## Without skills
 
 Your agent can work with PPDS without skills:
 
