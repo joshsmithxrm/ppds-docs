@@ -74,7 +74,7 @@ Use the full name on first reference in a document, then PPDS thereafter.
 
 ## Positioning
 
-**Tagline:** Pro-grade tooling for Power Platform developers
+**Tagline:** One Power Platform toolkit for you and your AI agent.
 
 **Value Props:**
 

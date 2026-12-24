@@ -9,21 +9,11 @@ import styles from './index.module.css';
 
 function HomepageHeader() {
   const { siteConfig } = useDocusaurusContext();
-  const bannerWebpUrl = useBaseUrl('/img/ppds-banner.webp');
-  const bannerPngUrl = useBaseUrl('/img/ppds-banner.png');
+  const bannerUrl = useBaseUrl('/img/ppds-banner.png');
   return (
     <header className={clsx('hero hero--primary', styles.heroBanner)}>
       <div className="container">
-        <picture>
-          <source srcSet={bannerWebpUrl} type="image/webp" />
-          <img
-            src={bannerPngUrl}
-            alt=""
-            className={styles.heroImage}
-            width={700}
-            height={382}
-          />
-        </picture>
+        <img src={bannerUrl} alt="" className={styles.heroImage} width={700} height={194} />
         <Heading as="h1" className="hero__title">
           {siteConfig.title}
         </Heading>
