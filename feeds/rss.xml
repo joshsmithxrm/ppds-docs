@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+    <channel>
+        <title>Power Platform Developer Suite Blog</title>
+        <link>https://joshsmithxrm.github.io/power-platform-developer-suite/blog</link>
+        <description>Power Platform Developer Suite Blog</description>
+        <lastBuildDate>Wed, 07 Jan 2026 00:00:00 GMT</lastBuildDate>
+        <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
+        <generator>https://github.com/jpmonette/feed</generator>
+        <language>en</language>
+        <item>
+            <title><![CDATA[Welcome to PPDS]]></title>
+            <link>https://joshsmithxrm.github.io/power-platform-developer-suite/blog/welcome</link>
+            <guid>https://joshsmithxrm.github.io/power-platform-developer-suite/blog/welcome</guid>
+            <pubDate>Wed, 07 Jan 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[I'm Josh Smith, Principal Technical Architect at Hitachi Solutions. I've been in the Dynamics/Power Platform/Dataverse space since 2011—started at Microsoft, done my share of migrations, plugins, and ALM pipelines. I'm also a nerd who loves building tools.]]></description>
+            <content:encoded><![CDATA[<p>I'm Josh Smith, Principal Technical Architect at Hitachi Solutions. I've been in the Dynamics/Power Platform/Dataverse space since 2011—started at Microsoft, done my share of migrations, plugins, and ALM pipelines. I'm also a nerd who loves building tools.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="why-ppds-exists">Why PPDS Exists<a href="https://joshsmithxrm.github.io/power-platform-developer-suite/blog/welcome#why-ppds-exists" class="hash-link" aria-label="Direct link to Why PPDS Exists" title="Direct link to Why PPDS Exists" translate="no">​</a></h2>
+<p>The first version of PPDS was a VS Code extension written in TypeScript, talking to Dataverse over the Web API. It worked, but it wasn't right.</p>
+<p>From November into December 2025, I was grinding—plugin registration, deployment settings, solution diff—all in parallel with Claude. But I was fighting TypeScript and the Web API the whole time. Then it clicked: why am I struggling with this when C# and the Dataverse SDK are my wheelhouse?</p>
+<p>On December 13, 2025, I made the first commit to PPDS as it exists today. Fresh start, proper foundation.</p>
+<p>My first task was connection pooling. I built an elaborate system with throttling factors and performance metrics—convinced I knew better than Microsoft. After load testing with an open-source dataset, I discovered that <code>RecommendedDegreesOfParallelism</code> in the ServiceClient was already giving me the same signal I'd spent days calculating.</p>
+<p>That's the thing: even experienced developers over-engineer and skip best practices. Tools like Configuration Migration Tool were great in 2011, but they were built for a different era. The platform has evolved. The tooling should too. I can't tell you how many times XRM Toolbox has saved me, or how many LINQPad scripts I've written to automate random processes. I wanted to build something that ties it all together.</p>
+<p>The core idea: bridge the gaps where people waste time. Time is finite. Why fight the tooling when you could just start building?</p>
+<p>I'm building this in the open. It's not perfect, and I'll ship bugs. But I'd rather ship something useful and iterate than wait for perfect.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="what-this-is">What This Is<a href="https://joshsmithxrm.github.io/power-platform-developer-suite/blog/welcome#what-this-is" class="hash-link" aria-label="Direct link to What This Is" title="Direct link to What This Is" translate="no">​</a></h2>
+<p>PPDS is a developer platform on top of Power Platform. It's the starting point I wish I'd had—base connectivity, authentication, configuration, migration, integration—all the foundational pieces so you can focus on what you're actually building.</p>
+<p><strong>The ecosystem:</strong></p>
+<ul>
+<li class=""><strong>PPDS CLI</strong> — Interactive TUI for managing environments, solutions, deployments</li>
+<li class=""><strong>PPDS Libraries</strong> — NuGet packages for plugins, migrations, Dataverse operations, auth</li>
+<li class=""><strong>PPDS.Plugins</strong> — Decorate your plugins with attributes, deploy on commit to your dev instance</li>
+<li class=""><strong>PPDS Extension</strong> — VS Code integration for working directly in your editor</li>
+<li class=""><strong>PPDS MCP</strong> — AI integration for working with PPDS through Claude and other LLMs</li>
+<li class=""><strong>PPDS Demo</strong> — Reference Dataverse solution with plugins and best practices—also my test bed</li>
+<li class=""><strong>PPDS Docs</strong> — You're here. Best practices, deep-dives, and the occasional post about dumb things I did.</li>
+</ul>
+<p>Built by AI, for building with AI. That's not a tagline—it's how this project ships as fast as it does.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="whats-next">What's Next<a href="https://joshsmithxrm.github.io/power-platform-developer-suite/blog/welcome#whats-next" class="hash-link" aria-label="Direct link to What's Next" title="Direct link to What's Next" translate="no">​</a></h2>
+<p>Give it a shot:</p>
+<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#F8F8F2;--prism-background-color:#282A36"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#F8F8F2;background-color:#282A36"><code class="codeBlockLines_e6Vv"><span class="token-line" style="color:#F8F8F2"><span class="token plain">dotnet tool </span><span class="token function" style="color:rgb(80, 250, 123)">install</span><span class="token plain"> </span><span class="token parameter variable" style="color:rgb(189, 147, 249);font-style:italic">-g</span><span class="token plain"> PPDS.Cli</span><br></span><span class="token-line" style="color:#F8F8F2"><span class="token plain">ppds</span><br></span></code></pre></div></div>
+<p><a href="https://github.com/joshsmithxrm/power-platform-developer-suite" target="_blank" rel="noopener noreferrer" class="">Star the repo</a> if you want to follow along. <a class="" href="https://joshsmithxrm.github.io/power-platform-developer-suite/docs/getting-started/installation">Check out the docs</a> to dig deeper. If PPDS saves you time, consider <a href="https://github.com/sponsors/joshsmithxrm" target="_blank" rel="noopener noreferrer" class="">sponsoring the project</a> or <a href="https://github.com/joshsmithxrm" target="_blank" rel="noopener noreferrer" class="">follow me on GitHub</a>.</p>]]></content:encoded>
+            <category>announcements</category>
+        </item>
+    </channel>
+</rss>
