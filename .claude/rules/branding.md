@@ -57,8 +57,8 @@ Use the full name on first reference in a document, then PPDS thereafter.
 
 | Color | Hex | Usage |
 |-------|-----|-------|
-| Microsoft Blue | #0078d4 | Primary color in light theme (links, actions) |
-| PPDS Green | #25c2a0 | Primary color in dark theme; used for accents |
+| PPDS green, dark | #486337 | Primary color in light theme (links, actions) |
+| PPDS green, light | #a7bd91 | Primary color in dark theme; used for accents |
 | Background (dark) | #1e1e1e | Dark theme background |
 | Background (light) | #ffffff | Light theme background |
 
