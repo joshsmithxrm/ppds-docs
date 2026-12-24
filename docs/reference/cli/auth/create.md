@@ -14,6 +14,7 @@ ppds auth create [options]
 
 | Long | Short | Type | Default | Description |
 | --- | --- | --- | --- | --- |
+| `--accept-cleartext-caching` |  | `bool` |  | On Linux, save the secret in a plain-text file instead of the keyring (libsecret) |
 | `--applicationId` | `-id` | `string` |  | Optional: The application ID to authenticate with |
 | `--azureDevOpsFederated` | `-adof` | `bool` |  | Use Azure DevOps Federation for Service Principal Auth; requires --tenant and --applicationId arguments |
 | `--certificateDiskPath` | `-cdp` | `string` |  | Optional: The certificate disk path to authenticate with |
