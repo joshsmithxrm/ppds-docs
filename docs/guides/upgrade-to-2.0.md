@@ -5,7 +5,7 @@ description: How to update to PPDS 2.0 and go back, what your scripts must chang
 
 # Upgrade to PPDS 2.0
 
-PPDS 2.0 is unreleased. This page says how to update and go back, which writes need a confirmation and which commands give another result. It lists the commands and options that the CLI removes or renames, the tools that the MCP server removes, what changes for new plug-in registration files, and which types the .NET libraries no longer have. The [changelog](https://github.com/joshsmithxrm/power-platform-developer-suite/blob/main/CHANGELOG.md) has every other change.
+This page says how to update and go back, which writes need a confirmation and which commands give another result. It lists the commands and options that the CLI removes or renames, the tools that the MCP server removes, what changes for new plug-in registration files, and which types the .NET libraries no longer have. The [changelog](https://github.com/joshsmithxrm/power-platform-developer-suite/blob/main/CHANGELOG.md) has every other change.
 
 ## Update, and go back if you need to
 
@@ -13,7 +13,7 @@ PPDS 2.0 is unreleased. This page says how to update and go back, which writes n
 dotnet tool update --global PPDS.Cli
 ```
 
-For the MCP server, use `PPDS.Mcp` instead. Until 2.0 is released, add `--prerelease` to get the release candidate. On Linux and macOS, do not use `ppds version --update` in 1.x: the script it starts has a fault, so nothing is updated, and the command does not tell you.
+For the MCP server, use `PPDS.Mcp` instead. On Linux and macOS, do not use `ppds version --update` in 1.x: the script it starts has a fault, so nothing is updated, and the command does not tell you.
 
 Your profiles, saved secrets, query history and the labels, types and colors of your environments stay. A profile that signs in through the browser or with a device code may ask you to sign in again.
 
@@ -52,6 +52,8 @@ The option does no harm where it is not needed, so one pipeline can use it for e
 | You saved a type with `ppds env config <url> --type <type>` | Only if the type is `Production` or `Unknown` |
 | No saved type, and Dataverse reports a sandbox, developer or trial environment | No |
 | No saved type, and Dataverse reports anything else or does not answer | Yes |
+
+Without a saved type, a command that cannot connect to the environment writes nothing and exits 4, so check the address.
 
 A build machine normally has no saved types, so there the type that Dataverse reports decides. A `protection` in `environments.json` goes before the type.
 
@@ -366,8 +368,9 @@ Every error code has the form `Category.Name`. These are the ones that changed:
 | `UNCONFIRMED_WRITE` | `Data.WriteUnconfirmed` |
 | `USE_RELATIONSHIP_FOR_LOOKUP` | `MetadataAuthoring.UseRelationshipForLookup` |
 | `WRITE_NOT_CONFIRMED` | `MetadataAuthoring.WriteNotConfirmed` |
+| A number from Dataverse in `data update` and `data delete`, such as `-2147220969` | `Data.RowRefused`, or `Data.WriteUnconfirmed` when `isUnconfirmed` is true |
 
-The names in the error report of `data import`, such as `MISSING_USER`, and the codes of its warnings are not error codes. They stay as they are.
+The names in the error report of `data import`, such as `MISSING_USER`, and the codes of its warnings are not error codes. They stay as they are. `errorCode` in the file of `--error-report` is Dataverse's own number, as before.
 
 ## Web resources that are not stored as UTF-8
 
@@ -415,6 +418,7 @@ In PPDS 1.x two commands could end with different exit codes for the same error,
 | `data schema` wrote the schema without a table that does not exist or that you may not read | 0 | 1 |
 | `data copy` got a `--temp-dir` that does not exist | 3 | 6 |
 | An `auth` or `env` command failed | 2 | The exit code of the error: 3, 4, 5, 6 or 10 |
+| `data update` or `data delete` could not sign in, or could not reach Dataverse, before it wrote anything | 2 | 5 or 4 |
 | `data export`, `data schema`, `data load` or `data copy` failed before it wrote anything | 2 | The exit code of the error |
 | A profile or an environment does not exist | 2, 4 or 5 | 6 |
 | The command line is not complete, for example without a required option | 1 | 3 |
@@ -461,7 +465,7 @@ The `ppds` file for Linux on the GitHub release page needs glibc 2.27 or later. 
 
 This is for programs that use the packages PPDS.Dataverse or PPDS.Migration. PPDS.Plugins has not changed. The packages PPDS.Auth and PPDS.Query [are not published any more](/docs/reference/libraries).
 
-In PPDS 1.x most types were public only because the CLI used them. In 2.0 a type is public when a program needs it to use the library. Until 2.0 is released, the [library reference](/docs/reference/libraries) describes 1.x. If your program no longer compiles, look here.
+In PPDS 1.x most types were public only because the CLI used them. In 2.0 a type is public when a program needs it to use the library. The [library reference](/docs/reference/libraries) describes 2.0. If your program no longer compiles, look here.
 
 PPDS.Migration 2.0 needs exactly the PPDS.Dataverse version of the same release. If your project names both packages, update both together.
 

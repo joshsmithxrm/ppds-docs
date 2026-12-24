@@ -8,8 +8,8 @@ description: Configure authentication for Power Platform environments
 
 Power Platform Developer Suite (PPDS) uses profile-based authentication. You
 create a profile once — interactively, with a service principal, with a
-certificate, or via federated/managed identity — and every subsequent CLI or
-library call reuses that profile. Profiles are stored per-machine and secrets
+certificate, or via federated/managed identity — and every subsequent CLI
+call reuses that profile. [Programs in C#](#sign-in-from-c) sign in on their own. Profiles are stored per-machine and secrets
 are kept in the OS secure credential store.
 
 ## Quick start (interactive)
@@ -25,6 +25,10 @@ ppds auth create
 After sign-in, PPDS saves the profile, marks it active, and prints the
 identity, cloud, and (if resolved) environment. From that point on, every
 `ppds` command uses this profile until you select a different one.
+
+Commands started together share the saved sign-in. If PPDS cannot read it, check the cache permissions and unlock your system credential store. You can also run `ppds auth create` again in your terminal. When sign-in is required, a connection prompts once and allows up to five minutes to finish.
+
+For scripts and agents, set `PPDS_NO_INTERACTIVE_SIGN_IN=1` after signing in. Child processes inherit the setting. Clear it in your own terminal before signing in again.
 
 ## Profile management
 
@@ -61,8 +65,12 @@ flags are supplied.
 ppds auth create --environment https://yourorg.crm.dynamics.com
 ```
 
-`--environment` (short: `-env`) accepts a URL, environment ID, unique name, or
+`--environment` (short: `-e`) accepts a URL, environment ID, unique name, or
 a partial display name — PPDS resolves partial names via Global Discovery.
+
+The browser window can open behind other windows or on another screen. PPDS waits
+up to 5 minutes for the sign-in. To stop earlier, press Ctrl+C, or **Cancel** in
+the VS Code notification.
 
 ### Device code
 
@@ -184,10 +192,9 @@ Azure portal and Power Platform admin center:
 
 ## Environment variable auth (CI/CD)
 
-For CI/CD, setting environment variables is cleaner than passing secrets on
-the command line (where they end up in shell history and logs). When all four
-required variables are set, PPDS auto-authenticates without reading any stored
-profile.
+Starting with CLI 2.0.0, set all four required variables and omit `--profile`
+to connect with the supplied credentials and URL. This works without a profile
+file and takes precedence over a saved active profile.
 
 | Variable                | Required | Description                        |
 |-------------------------|----------|------------------------------------|
@@ -197,9 +204,11 @@ profile.
 | `PPDS_ENVIRONMENT_URL`  | Yes      | Full Dataverse URL (`https://…`).  |
 | `PPDS_CLOUD`            | No       | `Public` (default), `UsGov`, `UsGovHigh`, `UsGovDod`, `China`. |
 
-All four required variables must be set together. Setting only one, two, or
-three produces an error rather than falling back to a stored profile — this
-prevents surprising behavior in CI.
+Setting only one to three required variables is an error. With all four set,
+an explicit `--profile` must use client-secret auth with the same application,
+tenant and cloud. Its saved target must match `PPDS_ENVIRONMENT_URL` unless
+you override it with `--environment`. If supplied, `--environment` must be
+the matching full URL. The CLI refuses conflicts before connecting.
 
 ```yaml
 # GitHub Actions
@@ -209,85 +218,16 @@ prevents surprising behavior in CI.
     PPDS_CLIENT_SECRET: ${{ secrets.PPDS_CLIENT_SECRET }}
     PPDS_TENANT_ID: ${{ secrets.PPDS_TENANT_ID }}
     PPDS_ENVIRONMENT_URL: ${{ secrets.PPDS_ENVIRONMENT_URL }}
-  run: ppds solutions import ./out/MySolution.zip
+  run: ppds solutions import ./out/MySolution.zip --confirm-env "$PPDS_ENVIRONMENT_URL"
 ```
 
-## Library authentication (C#)
+Starting with CLI 2.0.0, `--confirm-env` confirms which environment a command
+may write to. Every command that changes Dataverse takes it. It is needed for
+Production. A sandbox, developer or trial environment does not need it, unless
+you saved its type as Production, but it does no harm there. Leave it out with
+an earlier version, where most commands do not know the option.
 
-This section is for version 1.x. From 2.0, `PPDS.Auth` is no longer published: see [Sign in from C# with PPDS 2.0](#sign-in-from-c).
-
-The `PPDS.Auth` library exposes credential providers directly. Each provider is disposable
-and produces an authenticated `ServiceClient` via `CreateServiceClientAsync`.
-Choose the provider that matches your auth method.
-
-### Client secret
-
-```csharp
-using PPDS.Auth.Cloud;
-using PPDS.Auth.Credentials;
-
-using ICredentialProvider provider = new ClientSecretCredentialProvider(
-    applicationId: "<app-id>",
-    clientSecret: "<secret>",
-    tenantId: "<tenant-id>",
-    cloud: CloudEnvironment.Public);
-
-using var client = await provider.CreateServiceClientAsync(
-    "https://yourorg.crm.dynamics.com",
-    cancellationToken);
-```
-
-### Certificate file
-
-```csharp
-using ICredentialProvider provider = new CertificateFileCredentialProvider(
-    applicationId: "<app-id>",
-    certificatePath: "/path/to/cert.pfx",
-    certificatePassword: "<pfx-password>",
-    tenantId: "<tenant-id>",
-    cloud: CloudEnvironment.Public);
-
-using var client = await provider.CreateServiceClientAsync(
-    "https://yourorg.crm.dynamics.com",
-    cancellationToken);
-```
-
-### Interactive browser (desktop tools)
-
-```csharp
-using ICredentialProvider provider = new InteractiveBrowserCredentialProvider(
-    cloud: CloudEnvironment.Public,
-    tenantId: "<tenant-id>");
-
-using var client = await provider.CreateServiceClientAsync(
-    "https://yourorg.crm.dynamics.com",
-    cancellationToken);
-```
-
-Other providers follow the same pattern:
-`DeviceCodeCredentialProvider`, `CertificateStoreCredentialProvider`,
-`ManagedIdentityCredentialProvider`, `GitHubFederatedCredentialProvider`,
-`AzureDevOpsFederatedCredentialProvider`, `UsernamePasswordCredentialProvider`.
-
-### Dependency injection
-
-To register the profile/credential stores for apps that manage profiles
-programmatically, call `AddAuthServices`:
-
-```csharp
-using Microsoft.Extensions.DependencyInjection;
-using PPDS.Auth.DependencyInjection;
-
-services.AddAuthServices();
-```
-
-This registers `ProfileStore`, `EnvironmentConfigStore`, and
-`ISecureCredentialStore` as singletons. For most library consumers, instantiating
-a provider directly (as shown above) is simpler.
-
-## Sign in from C# with PPDS 2.0 {#sign-in-from-c}
-
-PPDS 2.0 is unreleased. For version 1.x, see [Library authentication](#library-authentication-c).
+## Sign in from C# {#sign-in-from-c}
 
 [`PPDS.Dataverse`](../reference/libraries/index.md#ppdsdataverse) signs in by itself. Set the
 sign-in on each `DataverseConnection` of the connection pool. It does not use the
@@ -353,13 +293,13 @@ services.AddSingleton<IDataverseConnectionPool>(provider => new DataverseConnect
     provider.GetRequiredService<ILogger<DataverseConnectionPool>>()));
 ```
 
-The `PPDS.Auth` package, which had a provider for each of these, gets
-[no 2.0 version](../reference/libraries/index.md#packages).
+The `PPDS.Auth` package, which had a provider for each of these, is
+[not published any more](../reference/libraries/index.md#ppdsauth).
 
 ## Verify connection
 
 Run `ppds auth who` to show the active profile, identity, token status, and
-environment.
+environment. Add `--profile <name>` to show another profile.
 
 ```bash
 ppds auth who
