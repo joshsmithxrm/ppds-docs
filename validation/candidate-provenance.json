@@ -1,23 +1,23 @@
 {
-  "status": "release-candidate-needs-one-more-run-with-the-final-packages",
-  "source_commit": "e848c371410b193e5bfe119f21315d25d09d1ae5",
-  "generator_commit": "1779aecf376c8de3fe5f8c72de80a71a9592f354",
-  "generator_target": "net8.0 generators launched with DOTNET_ROLL_FORWARD=LatestMajor to load net10.0 inputs",
-  "runtime_artifacts": "Published release candidate packages from nuget.org. The extension pages come from package.json at the Extension-v1.9.0 tag.",
+  "status": "generated-from-the-published-2.0.0-packages",
+  "source_commit": "2118e096c301ad0c5ebcd7107d6dd22b0d9ddfc7",
+  "generator_commit": "2118e096c301ad0c5ebcd7107d6dd22b0d9ddfc7",
+  "generator_target": "net8.0 generators launched with DOTNET_ROLL_FORWARD=LatestMajor to load net10.0 inputs, on Ubuntu 24.04",
+  "runtime_artifacts": "Published packages from nuget.org. The extension pages come from package.json at the Extension-v2.0.0 tag.",
   "package_versions": {
-    "PPDS.Cli": "2.0.0-rc.1",
-    "PPDS.Mcp": "2.0.0-rc.1",
-    "PPDS.Dataverse": "2.0.0-rc.1",
-    "PPDS.Migration": "2.0.0-rc.1",
-    "PPDS.Plugins": "3.1.1-rc.1",
-    "extension": "1.9.0"
+    "PPDS.Cli": "2.0.0",
+    "PPDS.Mcp": "2.0.0",
+    "PPDS.Dataverse": "2.0.0",
+    "PPDS.Migration": "2.0.0",
+    "PPDS.Plugins": "3.1.1",
+    "extension": "2.0.0"
   },
   "binary_sha256": {
-    "ppds.dll": "82824fe9d1608662a3d49188147349bb7d144a91c613fdf3b673f614163a4ac3",
-    "ppds-mcp-server.dll": "a5649533a387c2c15695b16a21a758c9b81af80d74a9927a4acbef872b0c46ac",
-    "PPDS.Dataverse.dll": "f6749f4f0a0240b0f51e52ac3e7b829772ab36688746a59f4af6c15b280d46da",
-    "PPDS.Migration.dll": "39e53408cf3459184fd212e7558849641c3d38238e5099991906a9387fd102e9",
-    "PPDS.Plugins.dll": "b364bb45c866e75f8703bf7ffa4bbd82d052a1a4aefd7b1341e96b998f8a5fc0"
+    "ppds.dll": "9e2e1131f47dd42c7851d7519f12de3d1a62b191849058c8282868649b69c302",
+    "ppds-mcp-server.dll": "93149ac84855675769670295f431bd770d204f9ae1e82e3d410a618781df9be3",
+    "PPDS.Dataverse.dll": "2ba541dc25d661b22e2279cac6a9d70e3854f595670ec9d88f34e7e4e9825452",
+    "PPDS.Migration.dll": "cfe812dca3c3a1d4be8d2002fb7bf4a28fae710c068ccf73a6d806e778a7c286",
+    "PPDS.Plugins.dll": "d1cb97a5de07268287d66642fa656fe2ef46d4920590a737918c66b4278d3c79"
   },
   "generated_file_counts": {
     "cli": 251,
@@ -441,7 +441,7 @@
     "cli/api/request.md": "3755263dd93a4d476444128715bc0f426b5fe095b1baf820fcd0c766de92ff97",
     "cli/auth/_index.md": "02cdde9e7163152324dae485c70807cec6f64f02e2e44f7790a21e065f1d457d",
     "cli/auth/clear.md": "f9d11c3f35ef27941ccb39c33b7fe55b824a7c494958be7510afd3d9c3f27794",
-    "cli/auth/create.md": "f83c19c14afc99610344e940a9b2a9f3188c477936b7ac09467afe36300646e0",
+    "cli/auth/create.md": "716c87c53184c7f6fdd15775d91402cea2810a91091b501f249de6f08cfc30dc",
     "cli/auth/delete.md": "e4871536ec28574b13d1a230f6d62c396ed3279fc5a236e3467a3b69545e4fdc",
     "cli/auth/list.md": "c3342ea5c6e8cd1853e45d99396decec689239e0b464e350867d0c1a0731ec1e",
     "cli/auth/name.md": "9f20ddad9f86164664164424ab52f405812ed247a915e5ea055e5a458352c29a",
