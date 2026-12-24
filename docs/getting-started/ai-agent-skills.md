@@ -6,7 +6,7 @@ description: PPDS Skills were written for PPDS 1.x and don't fit PPDS 2.0
 
 # Skills for AI agents
 
-:::warning Not for PPDS 2.0
+:::warning[Not for PPDS 2.0]
 
 [PPDS Skills](https://github.com/joshsmithxrm/ppds-skills) 0.1.2 and earlier were written for PPDS 1.x. They name
 commands that PPDS 2.0 removed or renamed, so don't use them with 2.0.
